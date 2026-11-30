@@ -1123,12 +1123,12 @@
     @media (prefers-reduced-motion: reduce) { .abertura-som.is-tocando .abertura-som-eq i { animation:none; height:70%; } }
   </style>
 <style>
-.theater-media { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:14px; align-items:center; }
+.theater-media { display:grid; grid-template-columns:repeat(2,minmax(0,320px)); gap:14px; align-items:start; justify-content:center; }
 .theater-media figure { margin:0; overflow:hidden; }
 .theater-media video,.theater-media img { display:block; width:100%; }
-.theater-media video { aspect-ratio:16/9; background:#0b0907; }
+.theater-media video { height:auto; aspect-ratio:9/16; object-fit:contain; background:#0b0907; }
 .theater-media img { height:auto; aspect-ratio:3/4; object-fit:contain; }
-@media(max-width:700px) { .theater-media { grid-template-columns:1fr; } .theater-media figure:last-child { width:min(100%,300px); justify-self:center; } }
+@media(max-width:700px) { .theater-media { grid-template-columns:minmax(0,320px); } }
 </style>
 </head>
 <body>
@@ -1660,7 +1660,7 @@ NOV</strong>
   </header>
   <div class="theater-media">
     <figure class="diary-22-card">
-      <video controls playsinline preload="none" poster="images/ensaio-teatro-video.jpg" aria-label="Vídeo do ensaio de teatro">
+      <video controls playsinline preload="none" poster="images/ensaio-teatro-video.jpg" width="576" height="1024" aria-label="Vídeo do ensaio de teatro">
         <source src="videos/ensaio-teatro.mp4" type="video/mp4">
         <a href="videos/ensaio-teatro.mp4">Assistir ao vídeo do ensaio</a>
       </video>
@@ -1674,6 +1674,18 @@ NOV</strong>
     </figure>
   </div>
 </section>
+        <section class="diary-22 reveal" aria-labelledby="bastidores-novo-registro">
+          <header class="diary-22-heading">
+            <div class="eyebrow">Bastidores</div>
+            <h3 id="bastidores-novo-registro">Ensaio de louvor</h3>
+          </header>
+          <figure class="diary-22-card" style="width:min(100%,320px);margin:0 auto;overflow:hidden">
+            <video controls playsinline preload="none" poster="images/bastidores-novo-registro.jpg" width="720" height="1280" style="display:block;width:100%;height:auto;aspect-ratio:9/16;background:#0b0907" aria-label="Vídeo do ensaio de louvor da Cantata">
+              <source src="videos/bastidores-novo-registro.mp4" type="video/mp4">
+              <a href="videos/bastidores-novo-registro.mp4">Assistir ao vídeo</a>
+            </video>
+          </figure>
+        </section>
         <section class="diary-22 reveal" aria-labelledby="diary-2311-adultas-title">
           <header class="diary-22-heading">
             <div class="eyebrow">Ensaio Adultas · 23/11</div>
