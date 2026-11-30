@@ -1122,6 +1122,14 @@
     .abertura-som.is-tocando .abertura-som-txt { display:none; }
     @media (prefers-reduced-motion: reduce) { .abertura-som.is-tocando .abertura-som-eq i { animation:none; height:70%; } }
   </style>
+<style>
+.theater-media { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:14px; align-items:center; }
+.theater-media figure { margin:0; overflow:hidden; }
+.theater-media video,.theater-media img { display:block; width:100%; }
+.theater-media video { aspect-ratio:16/9; background:#0b0907; }
+.theater-media img { height:auto; aspect-ratio:3/4; object-fit:contain; }
+@media(max-width:700px) { .theater-media { grid-template-columns:1fr; } .theater-media figure:last-child { width:min(100%,300px); justify-self:center; } }
+</style>
 </head>
 <body>
   <button class="abertura-som" type="button" data-abertura-som aria-pressed="false" aria-label="Tocar música de abertura"><span class="abertura-som-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="abertura-som-txt">Ouvir</span></button>
@@ -1645,6 +1653,27 @@ NOV</strong>
       <div class="wrap">
         <div class="behind-head reveal"><div><div class="eyebrow">Por trás de cada momento</div><h2>Bastidores da Cantata</h2></div><p>Ensaios, encontros e a alegria de preparar uma noite especial, juntos.</p></div>
         <div class="behind-feed">
+<section class="diary-22 reveal" aria-labelledby="diary-theater-title">
+  <header class="diary-22-heading">
+    <div class="eyebrow">Ensaio de teatro</div>
+    <h3 id="diary-theater-title">Nos bastidores com o elenco</h3>
+  </header>
+  <div class="theater-media">
+    <figure class="diary-22-card">
+      <video controls playsinline preload="none" poster="images/ensaio-teatro-video.jpg" aria-label="Vídeo do ensaio de teatro">
+        <source src="videos/ensaio-teatro.mp4" type="video/mp4">
+        <a href="videos/ensaio-teatro.mp4">Assistir ao vídeo do ensaio</a>
+      </video>
+      <figcaption>Um trecho do ensaio</figcaption>
+    </figure>
+    <figure class="diary-22-card">
+      <button class="diary-22-photo-button" type="button" aria-label="Ampliar a foto da equipe de teatro" data-lightbox-src="images/ensaio-teatro-equipe.jpeg" data-lightbox-alt="Equipe de teatro reunida para uma selfie no local do ensaio">
+        <img src="images/ensaio-teatro-equipe.jpeg" alt="Equipe de teatro reunida para uma selfie no local do ensaio" loading="lazy" decoding="async" width="960" height="1280">
+      </button>
+      <figcaption>Equipe de teatro reunida</figcaption>
+    </figure>
+  </div>
+</section>
         <section class="diary-22 reveal" aria-labelledby="diary-2311-adultas-title">
           <header class="diary-22-heading">
             <div class="eyebrow">Ensaio Adultas · 23/11</div>
