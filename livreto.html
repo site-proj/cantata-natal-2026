@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Livreto · Quando o Céu Tocou a Terra</title>
+<meta name="description" content="Livreto da Cantata de Natal 2026 da Renascer Jundiaí: a história, as letras para cantar junto e o envio de fotos e vídeos.">
+<meta name="theme-color" content="#100d0a">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: dark; --night:#100d0a; --panel:#19130e; --gold:#dfbb77; --ivory:#f4ead5; --muted:#c3b9a8; --line:rgba(223,187,119,.24); --serif:"Cinzel",Georgia,serif; --sans:"DM Sans",Arial,sans-serif; --bar:64px; }
+* { box-sizing:border-box; }
+html, body { margin:0; height:100%; overflow:hidden; background:#070605; }
+body { color:var(--ivory); font-family:var(--sans); font-size:17px; line-height:1.62; -webkit-font-smoothing:antialiased; overscroll-behavior:none; }
+a { color:inherit; }
+/* livro */
+.book { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; position:fixed; left:0; right:0; top:0; bottom:calc(var(--bar) + env(safe-area-inset-bottom)); max-width:620px; margin:0 auto; perspective:2200px; perspective-origin:0% 50%; }
+.page { position:absolute; inset:0; transform-origin:0% 50%; backface-visibility:hidden; -webkit-backface-visibility:hidden; will-change:transform;
+  background:radial-gradient(120% 60% at 50% 0%, #22190f 0%, #120e0a 55%, #0d0a08 100%); border-left:1px solid rgba(223,187,119,.12);
+  box-shadow:inset 18px 0 30px -18px rgba(0,0,0,.8); }
+.page::before { content:""; position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0 2px, transparent 2px 4px); }
+.pg-scroll { position:absolute; inset:0; overflow-y:auto; -webkit-overflow-scrolling:touch; touch-action:pan-y; overscroll-behavior:contain; }
+.shade { position:absolute; inset:0; pointer-events:none; opacity:0; background:linear-gradient(90deg, rgba(0,0,0,.05), rgba(0,0,0,.55)); }
+.page.flipped { transform:rotateY(-180deg); visibility:hidden; }
+.pg-in { padding:28px 24px 40px; }
+.eyebrow { color:var(--gold); font-size:.72rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; }
+h2 { margin:6px 0 12px; font-family:var(--serif); font-weight:500; font-size:clamp(1.5rem,6.6vw,2.05rem); line-height:1.2; letter-spacing:.03em; }
+.lead { color:#e3d6bf; margin:0 0 6px; }
+/* capa */
+.cover { position:relative; min-height:100%; display:grid; align-items:end; text-align:center; background:linear-gradient(180deg,rgba(16,13,10,0) 0%,rgba(16,13,10,.25) 45%,#100d0a 90%), url("images/cantata-mobile-hero.webp") center top/cover no-repeat; }
+.cover .rn { position:absolute; top:22px; left:50%; transform:translateX(-50%); width:118px; opacity:.92; }
+.cv-txt { padding:0 24px 30px; }
+.cover .kick { color:#e8d3a6; font-family:var(--serif); font-size:.74rem; letter-spacing:.3em; }
+.cover h1 { margin:6px 0 0; font-family:var(--serif); font-weight:500; font-size:clamp(1.45rem,7vw,2.3rem); letter-spacing:.06em; line-height:1.15; }
+.cover .terra { display:block; width:min(320px,78%); margin:4px auto 0; }
+.cover .sub { margin:12px auto 0; max-width:400px; color:#e6dac3; font-size:.98rem; }
+.hint { display:inline-flex; align-items:center; gap:8px; margin-top:16px; color:var(--gold); font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; }
+.hint b { font-size:1.6rem; line-height:1; animation:nudge 1.6s ease-in-out infinite; }
+@keyframes nudge { 50% { transform:translateX(7px); } }
+/* boas-vindas / sumário */
+.tips { display:grid; gap:10px; margin:16px 0 0; padding:0; list-style:none; }
+.tips li { display:flex; gap:12px; padding:12px 14px; border:1px solid var(--line); border-radius:14px; background:rgba(223,187,119,.05); font-size:.95rem; }
+.tips i { font-style:normal; color:var(--gold); }
+.toc { list-style:none; margin:10px 0 0; padding:0; display:grid; gap:2px; }
+.toc button { width:100%; display:flex; justify-content:space-between; gap:12px; padding:11px 4px; border:0; border-bottom:1px dashed rgba(223,187,119,.2); background:none; color:var(--ivory); font:500 .98rem var(--sans); text-align:left; cursor:pointer; }
+.toc button span { color:var(--gold); font-variant-numeric:tabular-nums; }
+.toc .hl { color:#f3d79c; font-weight:700; }
+/* história */
+.story { list-style:none; margin:18px 0 0; padding:0; position:relative; }
+.story::before { content:""; position:absolute; left:19px; top:8px; bottom:8px; width:1px; background:linear-gradient(var(--gold),rgba(223,187,119,.1)); }
+.story li { display:grid; grid-template-columns:40px 1fr; gap:14px; padding:0 0 18px; }
+.sn { position:relative; width:40px; height:40px; border-radius:50%; display:grid; place-items:center; background:#120e0a; border:1px solid var(--gold); color:var(--gold); font-family:var(--serif); font-size:.9rem; }
+.story h3 { margin:6px 0 3px; font-family:var(--serif); font-weight:500; font-size:1.04rem; letter-spacing:.03em; }
+.story p { margin:0; color:#d9cdb6; font-size:.94rem; }
+/* músicas */
+.song h2 { display:flex; align-items:baseline; gap:12px; }
+.song .num { color:var(--gold); font-size:.95em; }
+.by { color:var(--muted); font-size:.88rem; margin-top:-6px; }
+.tag { display:inline-block; margin-left:6px; padding:1px 9px; border-radius:999px; background:rgba(223,187,119,.16); color:var(--gold); font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.lyr { margin-top:18px; font-size:var(--ly,1.14rem); line-height:1.7; color:#f1e6cf; }
+.lyr p { margin:0 0 16px; }
+/* fim */
+.endp { min-height:100%; display:grid; place-content:center; text-align:center; gap:6px; color:#a99d88; }
+.endp img { width:130px; margin:0 auto 10px; }
+.endp .thx { color:var(--ivory); font-family:var(--serif); font-size:1.3rem; }
+.again { margin:16px auto 0; padding:12px 20px; border:1px solid rgba(223,187,119,.6); border-radius:999px; background:none; color:var(--gold); font:700 .95rem var(--sans); }
+/* barra inferior */
+.bar { position:fixed; left:0; right:0; bottom:0; height:calc(var(--bar) + env(safe-area-inset-bottom)); padding-bottom:env(safe-area-inset-bottom); background:rgba(12,10,8,.96); border-top:1px solid rgba(223,187,119,.18); }
+.bar-in { max-width:620px; height:var(--bar); margin:0 auto; display:grid; grid-template-columns:52px 1fr auto 52px; align-items:center; gap:8px; padding:0 10px; }
+.bar button { height:44px; border:1px solid rgba(223,187,119,.3); border-radius:12px; background:none; color:var(--ivory); font:600 .9rem var(--sans); cursor:pointer; }
+.bar .arrow { font-size:1.5rem; line-height:1; }
+.bar button:disabled { opacity:.25; }
+.bar .cnt { text-align:center; color:var(--muted); font-size:.82rem; font-variant-numeric:tabular-nums; }
+.bar .cnt b { display:block; color:var(--ivory); font-size:.9rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bar .send { display:flex; align-items:center; gap:6px; padding:0 12px; background:linear-gradient(180deg,#f1d79f,#d9b06a); border:0; color:#1b140c; }
+.bar .send svg { width:18px; height:18px; }
+.aa { position:absolute; right:16px; top:20px; z-index:2; display:flex; gap:6px; }
+.aa button { width:40px; height:34px; border:1px solid var(--line); border-radius:9px; background:rgba(0,0,0,.25); color:var(--ivory); font:700 .85rem var(--sans); }
+@media (prefers-reduced-motion: reduce) { .hint b { animation:none; } }
+/* Seu Olhar (mesmo estilo do site) */
+.olhar { background:radial-gradient(ellipse at 50% 0%,rgba(223,187,119,.12),transparent 60%),#100d0a; padding-block:clamp(28px,5vw,72px) clamp(44px,6vw,88px); }
+.olhar .wrap { max-width:720px; }
+.olhar-head { text-align:center; }
+.olhar-head h2 { margin:10px 0 12px; color:var(--ivory); }
+.olhar-head p { max-width:560px; margin:0 auto; color:var(--muted); font-size:1.02rem; }
+.olhar-card { margin-top:26px; padding:clamp(20px,4vw,34px); border:1px solid rgba(223,187,119,.38); border-radius:16px; background:linear-gradient(160deg,rgba(223,187,119,.09),rgba(255,255,255,.015)); box-shadow:0 24px 60px rgba(0,0,0,.4); text-align:center; }
+.olhar-icon { display:inline-grid; width:64px; height:64px; place-items:center; margin-bottom:12px; border:1px solid rgba(223,187,119,.6); border-radius:50%; color:var(--gold); box-shadow:0 0 26px rgba(223,187,119,.22); }
+.olhar-icon svg { width:30px; height:30px; }
+.olhar-kicker { margin:0 0 6px; color:var(--gold); font-size:.8rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+.olhar-date { margin:4px 0; color:var(--ivory); font-family:var(--serif); font-size:clamp(1.5rem,5vw,2.2rem); line-height:1.2; }
+.olhar-date strong { color:#f6dfa9; font-weight:500; }
+.olhar-count { min-height:1.4em; margin:6px 0 12px; color:#e8cf9e; font-size:.95rem; letter-spacing:.04em; }
+.olhar-text { max-width:480px; margin:0 auto; color:var(--muted); font-size:.98rem; line-height:1.6; }
+.olhar-name { display:block; max-width:420px; margin:0 auto 16px; color:#e9dfcc; font-size:.85rem; font-weight:600; text-align:left; }
+.olhar-name span { color:var(--muted); font-weight:400; }
+.olhar-name input { display:block; width:100%; min-height:48px; margin-top:6px; padding:0 14px; border:1px solid rgba(223,187,119,.38); border-radius:10px; color:var(--ivory); background:rgba(0,0,0,.25); font:inherit; font-size:1rem; font-weight:400; }
+.olhar-name input:focus { border-color:var(--gold); outline:none; box-shadow:0 0 0 3px rgba(223,187,119,.2); }
+.olhar-pick { position:relative; display:flex; width:min(100%,420px); min-height:64px; align-items:center; justify-content:center; gap:12px; margin:0 auto; border-radius:14px; color:#20160c; background:linear-gradient(180deg,#f0d49c,var(--gold)); box-shadow:0 10px 28px rgba(223,187,119,.28); font-size:1.02rem; font-weight:700; letter-spacing:.03em; cursor:pointer; transition:transform .2s ease, box-shadow .2s ease; }
+.olhar-pick:hover { transform:translateY(-2px); box-shadow:0 14px 32px rgba(223,187,119,.38); }
+.olhar-pick:focus-within { outline:2px solid var(--ivory); outline-offset:3px; }
+.olhar-pick svg { width:26px; height:26px; }
+.olhar-pick input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+.olhar-summary { min-height:1.4em; margin:14px 0 0; color:#e8cf9e; font-size:.92rem; }
+.olhar-list { display:grid; gap:10px; margin:12px 0 0; padding:0; list-style:none; text-align:left; }
+.olhar-item { display:grid; grid-template-columns:52px minmax(0,1fr); gap:12px; align-items:center; padding:10px; border:1px solid rgba(223,187,119,.2); border-radius:12px; background:rgba(0,0,0,.22); }
+.olhar-thumb { width:52px; height:52px; overflow:hidden; border-radius:8px; background:#1d1712; display:grid; place-items:center; color:var(--gold); }
+.olhar-thumb img, .olhar-thumb video { width:100%; height:100%; object-fit:cover; display:block; }
+.olhar-thumb svg { width:24px; height:24px; }
+.olhar-file { min-width:0; }
+.olhar-file-name { overflow:hidden; color:var(--ivory); font-size:.88rem; text-overflow:ellipsis; white-space:nowrap; }
+.olhar-bar { height:6px; margin:7px 0 5px; overflow:hidden; border-radius:999px; background:rgba(255,255,255,.08); }
+.olhar-bar i { display:block; width:0; height:100%; border-radius:inherit; background:linear-gradient(90deg,#c9a35e,#f6dfa9); transition:width .25s ease; }
+.olhar-ritmo { display:block; color:var(--muted); font-size:.78rem; margin-top:5px; font-variant-numeric:tabular-nums; }
+.olhar-status { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; color:var(--muted); font-size:.76rem; }
+.olhar-item.is-done .olhar-bar i { background:#8fcf8f; }
+.olhar-item.is-done .olhar-status b { color:#a6dfa6; }
+.olhar-item.is-error { border-color:rgba(230,120,100,.5); }
+.olhar-item.is-error .olhar-status b { color:#f0a090; }
+.olhar-retry { padding:0; border:0; color:var(--gold); background:none; font:inherit; font-size:.76rem; font-weight:700; text-decoration:underline; cursor:pointer; }
+.olhar-tips { display:grid; gap:6px; max-width:420px; margin:20px auto 0; padding:14px 16px; border-left:2px solid rgba(223,187,119,.55); border-radius:0 10px 10px 0; background:rgba(223,187,119,.06); list-style:none; color:#d8ccb6; font-size:.86rem; text-align:left; }
+.olhar-tips li::before { content:"✦ "; color:var(--gold); }
+.olhar-privacy { margin:18px auto 0; max-width:560px; color:#a99d88; font-size:.82rem; text-align:center; }
+@media (max-width:600px) { .olhar-card { margin-top:20px; } .olhar-head p { font-size:.95rem; } }
+.olhar-form, .olhar-tips, .olhar-item { transition:opacity .35s ease, transform .35s ease; }
+.olhar-tips[hidden], .olhar-form[hidden], .olhar-done[hidden] { display:none !important; }
+.olhar-done { padding:8px 0 4px; text-align:center; animation:olhar-in .5s cubic-bezier(.2,.8,.2,1) both; outline:none; }
+.olhar-check { display:block; width:96px; height:96px; margin:0 auto 14px; overflow:visible; filter:drop-shadow(0 0 18px rgba(223,187,119,.45)); }
+.olhar-check circle { fill:rgba(223,187,119,.1); stroke:var(--gold); stroke-width:2.5; stroke-dasharray:183; stroke-dashoffset:183; animation:olhar-draw .7s ease-out .1s forwards; }
+.olhar-check path { fill:none; stroke:#f6dfa9; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:40; stroke-dashoffset:40; animation:olhar-draw .45s ease-out .7s forwards; }
+.olhar-done h3 { margin:0 0 8px; color:var(--ivory); font-family:var(--serif); font-size:clamp(1.7rem,6vw,2.3rem); font-weight:500; letter-spacing:.04em; }
+.olhar-done p { max-width:420px; margin:0 auto 20px; color:#e3d6bf; font-size:1rem; line-height:1.6; }
+.olhar-done p small { display:block; margin-top:8px; color:#f0a090; font-size:.86rem; }
+.olhar-again { min-height:50px; padding:0 22px; border:1px solid rgba(223,187,119,.7); border-radius:999px; color:var(--gold); background:rgba(223,187,119,.08); font:inherit; font-size:.95rem; font-weight:700; cursor:pointer; transition:background .2s ease; }
+.olhar-again:hover, .olhar-again:focus-visible { background:rgba(223,187,119,.2); outline:none; }
+@keyframes olhar-draw { to { stroke-dashoffset:0; } }
+@keyframes olhar-in { from { opacity:0; transform:translateY(10px) scale(.97); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce) { .olhar-done, .olhar-check circle, .olhar-check path { animation:none !important; stroke-dashoffset:0 !important; } .olhar-form, .olhar-tips, .olhar-item { transition:none !important; } }
+.olhar-countdown { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(6px,2vw,12px); max-width:420px; margin:14px auto 20px; }
+.olhar-countdown div { padding:12px 4px 10px; border:1px solid rgba(223,187,119,.4); border-radius:12px; background:rgba(0,0,0,.25); }
+.olhar-countdown b { display:block; color:#f6dfa9; font-family:var(--serif); font-size:clamp(1.6rem,7vw,2.3rem); font-weight:500; line-height:1.1; font-variant-numeric:tabular-nums; }
+.olhar-countdown span { display:block; margin-top:4px; color:var(--muted); font-size:.68rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+.olhar-pick.is-locked { color:#9c8f78; background:rgba(223,187,119,.08); border:1px dashed rgba(223,187,119,.4); box-shadow:none; cursor:not-allowed; }
+.olhar-pick.is-locked:hover { transform:none; box-shadow:none; }
+.olhar-lock-note { margin:10px 0 16px; color:var(--gold); font-size:clamp(.74rem,3.6vw,.85rem); font-weight:700; letter-spacing:.04em; line-height:1.6; }
+.olhar-lock-note span { white-space:nowrap; }
+.olhar-pg .olhar { padding:0; }
+.olhar-pg input { -webkit-user-select:text; user-select:text; }
+.olhar-pg .wrap { width:100%; }
+</style>
+</head>
+<body class="js">
+<div class="book" id="book"><article class="page" id="p-capa" data-pid="capa" data-toc="Capa" aria-label="Página 1"><div class="pg-scroll"><div class="cover">
+  <img class="rn" src="images/logo-renascer.webp" alt="Renascer Jundiaí">
+  <div class="cv-txt">
+    <div class="kick">CANTATA DE NATAL · LIVRETO</div>
+    <h1>Quando o Céu tocou a</h1>
+    <img class="terra" src="images/terra-lettering.webp" alt="Terra">
+    <p class="sub">Seja bem-vindo! Folheie para acompanhar a história, cantar junto e enviar suas fotos e vídeos.</p>
+    <div class="hint"><span>Arraste para o lado</span><b>›</b></div>
+  </div>
+</div></div><div class="shade"></div></article><article class="page" id="p-boas-vindas" data-pid="boas-vindas" data-toc="Boas-vindas e sumário" aria-label="Página 2"><div class="pg-scroll"><div class="pg-in"><div class="eyebrow">Antes de começar</div><h2>Bem-vindo à Cantata</h2><ul class="tips"><li><i>✦</i><span>Deixe o celular no <b>silencioso</b> e com o <b>brilho baixo</b>.</span></li><li><i>✦</i><span>As <b>letras</b> estão neste livreto: cante com a gente.</span></li><li><i>✦</i><span>Registrou um momento? <b>Envie suas fotos e vídeos</b> pelo livreto, até 20/12.</span></li></ul><div class="eyebrow" style="margin-top:26px">Sumário</div><ol class="toc" id="toc"></ol></div></div><div class="shade"></div></article><article class="page" id="p-historia" data-pid="historia" data-toc="A história" aria-label="Página 3"><div class="pg-scroll"><div class="pg-in"><div class="eyebrow">A história · do tempo de Eliseu a Belém</div><h2>A maior promessa</h2>
+<p class="lead">Os milagres de Eliseu apontavam para Jesus, a maior promessa de Deus. O azeite que sustenta, o filho que chega e a vida restaurada são sinais de uma esperança ainda maior.</p>
+<ol class="story"><li><span class="sn">00</span><div><h3>Prólogo · Antes de Belém</h3><p>Em meio à escuridão, o narrador apresenta uma história de promessas, espera e milagres. Eliseu recorda o impossível que testemunhou e afirma que Deus continua agindo.</p></div></li><li><span class="sn">01</span><div><h3>Quando tudo parece pouco</h3><p>Uma viúva teme perder os filhos. Com fé, entrega o pouco azeite que tem; Deus o multiplica e provê o necessário.</p></div></li><li><span class="sn">02</span><div><h3>Quando a promessa parece impossível</h3><p>A mulher sunamita, que já havia deixado de esperar, recebe de Eliseu a promessa de um filho. No tempo determinado, o menino nasce.</p></div></li><li><span class="sn">03</span><div><h3>Quando a promessa é testada</h3><p>O menino adoece e morre. A sunamita permanece firme; Eliseu ora, e a criança volta à vida. Mais uma vez, a morte não tem a última palavra.</p></div></li><li><span class="sn">04</span><div><h3>A espera de toda uma humanidade</h3><p>Eliseu compreende que o azeite, o filho e a vida restaurada apontavam para uma fonte, uma vida e um Filho ainda maiores.</p></div></li></ol></div></div><div class="shade"></div></article><article class="page" id="p-historia-2" data-pid="historia-2" data-toc="" aria-label="Página 4"><div class="pg-scroll"><div class="pg-in"><div class="eyebrow">A história · continuação</div><h2>Até Belém</h2>
+<ol class="story"><li><span class="sn">05</span><div><h3>A promessa se aproxima</h3><p>Após séculos de espera, Maria e José seguem confiando. A simplicidade do caminho prepara o coração para a chegada do Rei.</p></div></li><li><span class="sn">06</span><div><h3>Belém</h3><p>A promessa deixa de ser apenas esperada: Jesus nasce numa manjedoura. Naquela noite, o Céu toca a Terra.</p></div></li><li><span class="sn">07</span><div><h3>Os pastores recebem a notícia</h3><p>Um anjo anuncia o nascimento do Salvador. Os pastores vão até Belém e encontram a criança prometida.</p></div></li><li><span class="sn">08</span><div><h3>Agora eu entendo</h3><p>Eliseu contempla Jesus e reconhece: tudo o que Deus fez por meio de sua história apontava para uma esperança que jamais falharia.</p></div></li><li><span class="sn">09</span><div><h3>A maior promessa</h3><p>Todos se reúnem para declarar que Deus não se esquece de Suas promessas. O maior milagre é Deus entrar na nossa história: Jesus é a promessa cumprida.</p></div></li></ol></div></div><div class="shade"></div></article><article class="page" id="p-musica-1" data-pid="musica-1" data-toc="01 · Jesus" aria-label="Página 5"><div class="pg-scroll"><div class="pg-in song">
+  <div class="eyebrow">Música 1 de 9</div>
+  <h2><span class="num">01</span>Jesus</h2>
+  <div class="by">Fabinho (autoral) </div>
+  <div class="lyr"><p>A promessa hoje se cumpriu<br>Em Belém nasceu o rei Jesus<br>Cordeiro, Santo, Emanuel<br>Louvem terra e céu<br>Os anjos louvam sem cessar<br>Entre os homens haja amor e paz<br>Na manjedoura está Jesus<br>Trouxe ao mundo amor e luz<br>A ti seja a honra<br>A ti seja a glória<br>A ti seja força<br>O louvor e o poder</p><p>Será chamado<br>Deus forte, príncipe da paz<br>Maravilhoso<br>O pai da eternidade</p></div>
+</div></div><div class="shade"></div></article><article class="page" id="p-musica-2" data-pid="musica-2" data-toc="02 · O Azeite" aria-label="Página 6"><div class="pg-scroll"><div class="pg-in song">
+  <div class="eyebrow">Música 2 de 9</div>
+  <h2><span class="num">02</span>O Azeite</h2>
+  <div class="by">Isadora Pompeo </div>
+  <div class="lyr"><p>O que eu tô fazendo com Tua presença?<br>Eu sou o vaso, mas a honra tá no azeite<br>Não faz sentido estar exposto aqui<br>Eu não sirvo pra decoração</p><p>Tua presença é o que eu mais desejo<br>E se estou rachado, pode me quebrar<br>É que eu não sirvo pra decoração<br>Eu quero carregar a Tua unção</p><p>O azeite não acaba<br>E se tem vaso, tem azeite<br>Eu não preciso estar exposto<br>Eu só quero ser cheio, cheio</p><p>O azeite não acaba<br>E se tem vaso, tem azeite<br>Eu não preciso estar exposto<br>Eu só quero ser cheio, cheio<br>Cheio de Ti</p><p>Tua presença é o que eu mais desejo<br>E se estou rachado, pode me quebrar<br>É que eu não sirvo pra decoração<br>Eu quero carregar a Tua unção</p><p>O azeite não acaba<br>E se tem vaso, tem azeite<br>Eu não preciso estar exposto<br>Eu só quero ser cheio, cheio</p><p>O azeite não acaba</p><p>E se tem vaso, tem azeite<br>Eu não preciso estar exposto<br>Eu só quero ser cheio, cheio</p><p>E eu nunca encontrei ninguém mais belo<br>Nunca me senti tão completo<br>Se preciso ser quebrado inteiro<br>Eu quero, quero<br>Eu nunca encontrei ninguém mais belo<br>Nunca me senti tão completo<br>Se preciso ser quebrado inteiro<br>Eu quero, quero<br>Eu quero, quero<br>Eu quero, quero<br>Eu quero</p><p>O azeite não acaba<br>E se tem vaso, tem azeite<br>Eu não preciso estar exposto<br>Eu só quero ser cheio</p><p>O azeite não acaba<br>E se tem vaso, tem azeite<br>Eu não preciso estar exposto<br>Eu só quero ser cheio</p><p>E o azeite não acaba<br>E se tem vaso, tem azeite<br>Eu não preciso estar exposto<br>Eu quero ser cheio, cheio, cheio</p></div>
+</div></div><div class="shade"></div></article><article class="page" id="p-musica-3" data-pid="musica-3" data-toc="03 · Prefiro Crer" aria-label="Página 7"><div class="pg-scroll"><div class="pg-in song">
+  <div class="eyebrow">Música 3 de 9</div>
+  <h2><span class="num">03</span>Prefiro Crer</h2>
+  <div class="by">Vânia Marx </div>
+  <div class="lyr"><p>Prefiro crer em ti</p><p>Quero acordar amanhã e ver o brilho do Sol<br>Saber que me deu mais um dia pra viver<br>Reconhecer tua grandeza<br>Reconhecer teu poder<br>Saber que estás no controle do meu ser<br>Faz-me compreender que tudo é pro meu bem<br>Mesmo sem eu poder te entender<br>Que tudo está em tuas mãos<br>Que tudo tem um porquê<br>Uma coisa te peço ajude a minha fé</p><p>Prefiro crer no teu poder<br>Prefiro crer no sobrenatural<br>Prefiro andar sobre as ondas deste mar<br>Vem me tocar, vem curar<br>O teu poder eu já posso sentir<br>Senhor eu sei, contigo eu posso caminhar</p><p>Faz-me compreender que tudo é pro meu bem</p><p>Mesmo sem eu poder te entender<br>Que tudo está em tuas mãos<br>Que tudo tem um porquê<br>Uma coisa te peço ajude a minha fé</p><p>Prefiro crer no teu poder<br>Prefiro crer no sobrenatural<br>Prefiro andar sobre as ondas deste mar<br>Vem me tocar, vem me curar<br>O teu poder eu já posso sentir<br>Senhor eu sei, contigo eu posso caminhar</p><p>Vem me cura<br>Vem me toque<br>Manifesta o teu poder<br>Sei contigo sou mais forte<br>Vem ajude a minha fé<br>Prefiro crer no teu poder<br>Prefiro crer no sobrenatural<br>Prefiro andar sobre as ondas deste mar<br>Vem me tocar, vem me curar<br>O teu poder eu já posso sentir<br>Senhor eu sei, contigo eu posso caminhar</p></div>
+</div></div><div class="shade"></div></article><article class="page" id="p-musica-4" data-pid="musica-4" data-toc="04 · Oh, Quão Lindo Esse Nome É" aria-label="Página 8"><div class="pg-scroll"><div class="pg-in song">
+  <div class="eyebrow">Música 4 de 9</div>
+  <h2><span class="num">04</span>Oh, Quão Lindo Esse Nome É</h2>
+  <div class="by">Kemuel </div>
+  <div class="lyr"><p>No início eras a palavra<br>Um com Deus, o Altíssimo<br>O mistério de Tua glória<br>Cristo em Ti se revelou</p><p>Oh, quão lindo esse nome é<br>Oh, quão lindo esse nome é<br>O nome de Jesus, meu Rei</p><p>Oh, quão lindo esse nome é<br>Maior que tudo ele é<br>Oh, quão lindo esse nome é<br>O nome de Jesus</p><p>Deixou o céu para buscar-nos<br>Veio pra nos resgatar<br>Amor maior que o meu pecado<br>Nada vai nos separar</p><p>Oh, quão maravilhoso é<br>Oh, quão maravilhoso é<br>O nome de Jesus, meu Rei</p><p>Oh, quão maravilhoso é<br>Maior que tudo ele é<br>Oh, quão maravilhoso é<br>O nome de Jesus<br>Oh, quão maravilhoso é<br>O nome de Jesus</p><p>A morte venceste<br>O véu Tu rompeste<br>A tumba vazia agora está<br>O céu Te adora<br>Proclama Tua glória<br>Pois ressuscitaste e vivo está</p><p>És invencível, inigualável<br>Hoje e pra sempre reinarás</p><p>Teu é o reino, Tua é a glória<br>Acima de todo nome Está</p><p>Poderoso esse nome é<br>Poderoso esse nome é<br>O nome de Jesus, meu Rei</p><p>Poderoso esse nome é<br>Mais forte que tudo é<br>Poderoso esse nome é<br>O nome de Jesus</p><p>És invencível, inigualável<br>Hoje e pra sempre reinarás<br>Teu é o reino, Tua é a glória<br>Acima de todo nome está</p><p>Poderoso esse nome é<br>Poderoso esse nome é<br>O nome de Jesus, meu Rei</p><p>Poderoso esse nome é<br>Mais forte que tudo é<br>Poderoso esse nome é<br>O nome de Jesus</p><p>Poderoso esse nome é<br>O nome de Jesus<br>Poderoso esse nome é<br>O nome de Jesus</p><p>És invencível, inigualável<br>Hoje e pra sempre reinarás<br>Teu é o reino, Tua é a glória<br>Acima de todo nome está</p><p>És invencível, inigualável<br>Hoje e pra sempre reinarás<br>Teu é o reino, Tua é a glória</p><p>Acima de todo nome está</p></div>
+</div></div><div class="shade"></div></article><article class="page" id="p-musica-5" data-pid="musica-5" data-toc="05 · Algo Novo Vindo" aria-label="Página 9"><div class="pg-scroll"><div class="pg-in song">
+  <div class="eyebrow">Música 5 de 9</div>
+  <h2><span class="num">05</span>Algo Novo Vindo</h2>
+  <div class="by">Get Worship <span class="tag">Teens</span></div>
+  <div class="lyr"><p>Há avivamento hoje aqui<br>Há um vento fresco que já posso sentir<br>Algo maravilhoso está por vir</p><p>Há uma mudança dentro de mim<br>Há uma promessa que irá se cumprir<br>Algo sobrenatural está por vir</p><p>Luz que vence a escuridão<br>Meus erros pra trás estão<br>Montanhas se moverão<br>Há algo novo vindo<br>Os gigantes cairão<br>Eles não me abalarão<br>Em breve todos verão<br>Há algo novo vindo</p><p>Há algo novo vindo<br>Há algo novo vindo<br>Há algo novo vindo</p><p>Há uma unção de libertação<br>E as fortalezas não me impedirão<br>Algo sobrenatural está por vir</p><p>Há liberdade para recomeçar<br>Me tira das sombras e me faz transbordar<br>Algo sobrenatural está por vir</p><p>Luz que vence a escuridão<br>Meus erros pra trás estão<br>Montanhas se moverão<br>Há algo novo vindo<br>Os gigantes cairão<br>Eles não me abalarão<br>Em breve todos verão<br>Há algo novo vindo<br>Há algo novo vindo</p><p>Há algo novo vindo<br>Há algo novo vindo</p><p>Vejo avivamento<br>Neste lugar<br>Vindo sobre as nuvens<br>Pra nos transformar<br>Vejo salvação<br>Neste lugar<br>Vindo sobre as nuvens<br>Pra nos transformar</p><p>Posso ouvir um som (posso ouvir um som)<br>Neste lugar (neste lugar)<br>Som de liberdade<br>Pra nos transformar<br>Posso ouvir um som (posso ouvir um som)<br>Neste lugar (neste lugar)<br>Provisão e abundância<br>Pra nos transformar</p><p>Eu vejo a cura<br>Neste lugar<br>Vindo sobre as nuvens (vindo sobre as nuvens)<br>Pra nos transformar (pra nos transformar)<br>Eu vejo alegria<br>Neste lugar<br>Vindo sobre as nuvens<br>Pra nos transformar</p><p>Chegando está<br>Chegando está<br>Chegando está<br>Chegando está<br>Chegando está<br>Chegando está<br>Chegando está</p><p>Chegando está<br>Luz que vence a escuridão<br>Meus erros pra trás estão<br>Montanhas se moverão<br>Há algo novo vindo<br>Os gigantes cairão<br>Eles não me abalarão<br>Em breve todos verão<br>Há algo novo vindo</p><p>Há algo novo vindo<br>Há algo novo vindo<br>Há algo novo vindo</p><p>Uma nova mente<br>E fé tenho<br>E um novo tempo vejo<br>Há algo novo vindo<br>Uma nova mente<br>E fé tenho<br>E um novo tempo vejo<br>Há algo novo vindo</p><p>Uma nova mente<br>E fé tenho<br>E um novo tempo vejo<br>Há algo novo vindo<br>Uma nova mente<br>E fé tenho<br>E um novo tempo vejo<br>Há algo novo vindo</p><p>Há algo novo vindo</p><p>Há algo novo vindo<br>Há algo novo vindo<br>Há algo novo vindo<br>Há algo novo vindo<br>Há algo novo vindo<br>Há algo novo vindo<br>Vejo liberdade<br>Neste lugar<br>Vindo sobre as nuvens<br>Pra nos transformar<br>Eu vejo Jesus<br>Neste lugar<br>Vindo sobre as nuvens<br>E aqui está</p><p>Vejo liberdade<br>Neste lugar<br>Vindo sobre as nuvens<br>Pra nos transformar<br>Eu vejo Jesus<br>Neste lugar<br>Vindo sobre as nuvens<br>E aqui está</p><p>E aqui está<br>E aqui está<br>E aqui está<br>E aqui está<br>E aqui está<br>E aqui está<br>E aqui está<br>E aqui está</p></div>
+</div></div><div class="shade"></div></article><article class="page" id="p-musica-6" data-pid="musica-6" data-toc="06 · Nada Se Compara" aria-label="Página 10"><div class="pg-scroll"><div class="pg-in song">
+  <div class="eyebrow">Música 6 de 9</div>
+  <h2><span class="num">06</span>Nada Se Compara</h2>
+  <div class="by">Renascer Praise <span class="tag">Kids</span></div>
+  <div class="lyr"><p>Nada se compara ao brilho da glória que<br>vem de Deus<br>Nada se compara ao valor da Sua presença<br>em nós<br>Queimando nos corações<br>E entre esses corações<br>Fui escolhido!</p><p>Nada se compara à graça que revelou Jesus<br>Nada se compara ao amor<br>Que O fez vencer na cruz<br>Com preço de sangue e dor<br>Com preço de sangue e dor<br>Fui redimido!</p><p>Então eu vi um céu e uma nova terra<br>Toda esperança que se foi na guerra<br>Eu encontrei nos olhos do Cordeiro</p><p>Então não há mais morte, tudo agora é vida<br>Minha coroa está garantida<br>Eu vou reinar com Cristo para sempre<br>Para sempre</p><p>Nada se compara ao dia que eu verei Jesus<br>Vindo com poder e glória sobre as nuvens<br>do céu<br>Num abrir e fechar de olhos<br>Num abrir e fechar de olhos<br>Ser arrebatado!</p><p>Então eu vi um céu e uma nova terra<br>Toda esperança que se foi na guerra<br>Eu encontrei nos olhos do Cordeiro</p><p>Então não há mais morte, tudo agora é vida<br>Minha coroa está garantida<br>Eu vou reinar com Cristo para sempre<br>Para sempre<br>(Oh) para sempre<br>Oh, para sempre</p><p>Maranata, ora vem, Jesus<br>Eu quero a Sua volta<br>Eu quero a Sua volta</p><p>Maranata, ora vem, Jesus<br>Eu quero a Sua volta<br>Eu quero a Sua volta</p><p>Maranata, ora vem, Jesus<br>Eu quero a Sua volta<br>Eu quero a Sua volta</p><p>Maranata, ora vem, Jesus<br>Eu quero a Sua volta<br>Eu quero a Sua volta</p><p>Maranata, ora vem, Jesus<br>Eu quero a Sua volta<br>Eu quero a Sua volta</p><p>Maranata, ora vem, Jesus<br>Eu quero a Sua volta<br>Eu quero a Sua volta</p><p>Maranata, ora vem, Jesus<br>Eu quero a Sua volta<br>Eu quero a Sua volta</p><p>Maranata, ora vem, Jesus<br>Eu quero a Sua volta<br>Eu quero a Sua volta</p></div>
+</div></div><div class="shade"></div></article><article class="page" id="p-musica-7" data-pid="musica-7" data-toc="07 · Na Força do Louvor" aria-label="Página 11"><div class="pg-scroll"><div class="pg-in song">
+  <div class="eyebrow">Música 7 de 9</div>
+  <h2><span class="num">07</span>Na Força do Louvor</h2>
+  <div class="by">Renascer Praise </div>
+  <div class="lyr"><p>Já posso ouvir trombetas e trovões<br>É a voz de Deus quebrando o jugo<br>Nos dando vestes de louvor<br>Já posso ouvir os ossos que se juntam<br>Se levantam como um povo<br>É o exército de Deus<br>Já posso ver diante do Seu trono<br>Sete tochas de fogo ardente<br>Sete espíritos de Deus<br>Já posso ver diante do Seu trono<br>Sete tochas de fogo ardente<br>Sete espíritos de Deus</p><p>Estão aqui<br>Para revestir a cada um de nós<br>Com vestes de louvor</p><p>Estão aqui</p><p>Para revestir a cada um de nós<br>Com vestes de louvor</p><p>Na força do louvor eu vou conquistar<br>Na força do louvor eu vou avançar<br>Na força do louvor eu vou edificar<br>A Ti Senhor</p><p>Pra Ti agora<br>Nos erguemos na força deste louvor<br>E que as vitórias<br>Sejam marcas da Tua presença em nós</p><p>Aleluia, aleluia, aleluia ao Rei (4X)</p><p>Aleluia, aleluia, aleluia ao Rei ( Deus poderoso Deus tremendo ) (2x)<br>Aleluia, aleluia, aleluia       ao   Rei (Deus poderoso Deus tremendo )<br>Aleluia, aleluia, aleluia       ao Rei</p><p>Final: Am7 Bm7 C D | Am7 Bm7 C D Em | Am7 Bm7 C D |</p><p>Am7 Bm7 C D Em | frase:</p><p>sol, fa#, re,la, fa#, si, la#, fa#,do#, sol#, do#,sol#, la#, re#, re, la, si, re, mi, sol, la, si, re, mi</p></div>
+</div></div><div class="shade"></div></article><article class="page" id="p-musica-8" data-pid="musica-8" data-toc="08 · Agnus Dei" aria-label="Página 12"><div class="pg-scroll"><div class="pg-in song">
+  <div class="eyebrow">Música 8 de 9</div>
+  <h2><span class="num">08</span>Agnus Dei</h2>
+  <div class="by">Novo Canto, Julliany Souza, Watoto </div>
+  <div class="lyr"><p>Aleluia, Aleluia<br>Poderoso é o Senhor<br>Nosso Deus</p><p>Aleluia, Aleluia<br>Poderoso é o Senhor<br>Nosso Deus</p><p>Aleluia!<br>Santo, Santo é o Senhor<br>Deus, Poderoso<br>Digno de louvor, Digno de louvor</p><p>Tu és Santo, Santo<br>É o Senhor Deus Poderoso<br>Digno de louvor, Digno de louvor!</p><p>Amém</p><p>Aleluia, Aleluia!<br>Poderoso é o Senhor<br>Nosso Deus</p><p>Aleluia, Aleluia!<br>Poderoso é o Senhor<br>Nosso Deus</p><p>Aleluia!<br>Santo, Santo é o Senhor<br>Deus Poderoso<br>Digno de louvor, Digno de louvor</p><p>Tu és Santo, Santo é o Senhor<br>Deus Poderoso<br>Digno de louvor, Digno de louvor!</p><p>Tu és Santo, Santo é o Senhor<br>Deus Poderoso<br>Digno de louvor, Digno de louvor!<br>Tu és Santo, Santo é o Senhor<br>Deus Poderoso<br>Digno de louvor, Digno de louvor!</p><p>Amém</p></div>
+</div></div><div class="shade"></div></article><article class="page" id="p-musica-9" data-pid="musica-9" data-toc="09 · Ele Veio" aria-label="Página 13"><div class="pg-scroll"><div class="pg-in song">
+  <div class="eyebrow">Música 9 de 9</div>
+  <h2><span class="num">09</span>Ele Veio</h2>
+  <div class="by">Fabinho (autoral) </div>
+  <div class="lyr"><p>Ele veio pra nos salvar<br>Essa foi a prova do seu amor<br>Ele veio, Ele veio<br>Pra nos Salvar</p><p>Cante Aleluia<br>Jesus Nasceu<br>Glória e Aleluia<br>Jesus Nasceu</p><p>Ele veio, Ele veio<br>Pra nos salvar</p><p>Meu salvador<br>Prova do seu amor<br>Meu Libertador<br>Ele veio Ele veio</p></div>
+</div></div><div class="shade"></div></article><article class="page" id="p-enviar" data-pid="enviar" data-toc="Envie suas fotos e vídeos" aria-label="Página 14"><div class="pg-scroll"><div class="pg-in olhar-pg"><section class="olhar" id="seu-olhar" aria-labelledby="olhar-title" data-olhar data-endpoint="https://script.google.com/macros/s/AKfycbyOhs_c3s5JIsw9ujxabzsdyDk-MwsfeJs9X0L2uiZf9JaayhZUf4paia0k2nBi71gMRg/exec">
+      <div class="wrap">
+        <div class="olhar-head reveal is-visible">
+          <div class="eyebrow">Seu olhar</div>
+          <h2 id="olhar-title">A Cantata pelos seus olhos</h2>
+          <p>Cada pessoa viu esta noite de um jeito único. Envie suas fotos e vídeos da Cantata: eles chegam direto para a equipe de Mídias, em qualidade original.</p>
+        </div>
+        <div class="olhar-card reveal is-visible">
+          <div class="olhar-state" data-olhar-state="antes">
+            <span class="olhar-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.2-1.7A1.5 1.5 0 0 1 10.5 3.7h3a1.5 1.5 0 0 1 1.2.6L15.9 6h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12.5" r="3.6" stroke="currentColor" stroke-width="1.6"/></svg></span>
+            <p class="olhar-kicker">Envie fotos e vídeos da Cantata</p>
+            <p class="olhar-date"><strong>17</strong> a <strong>20</strong> de dezembro</p>
+            <div class="olhar-countdown" role="timer" aria-label="Tempo até o envio abrir" data-olhar-contagem>
+              <div><b data-cd="d">--</b><span>dias</span></div>
+              <div><b data-cd="h">--</b><span>horas</span></div>
+              <div><b data-cd="m">--</b><span>min</span></div>
+              <div><b data-cd="s">--</b><span>seg</span></div>
+            </div>
+            <div class="olhar-pick is-locked" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Escolher fotos e vídeos</span></div>
+            <p class="olhar-lock-note">Abre em <span>17/12, à 00h00</span><br>Você pode enviar até <span>20/12, às 23h59</span></p>
+            <p class="olhar-text">Envie seus registros até 20/12 às 23h59. Não precisa de cadastro nem de aplicativo.</p>
+          </div>
+          <div class="olhar-state" data-olhar-state="aberto" hidden>
+            <div class="olhar-done" data-olhar-done role="status" tabindex="-1" hidden>
+              <svg class="olhar-check" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M19 33.5l8.5 8.5L45 24"/></svg>
+              <h3>Recebemos!</h3>
+              <p data-olhar-done-texto></p>
+              <button type="button" class="olhar-again" data-olhar-mais>Enviar mais fotos e vídeos</button>
+            </div>
+            <div class="olhar-form" data-olhar-form>
+            <label class="olhar-name">Seu nome <span>(opcional)</span><input type="text" maxlength="40" autocomplete="name" placeholder="Ex.: Ana Souza" data-olhar-nome></label>
+            <label class="olhar-pick"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.2-1.7A1.5 1.5 0 0 1 10.5 3.7h3a1.5 1.5 0 0 1 1.2.6L15.9 6h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12.5" r="3.6" stroke="currentColor" stroke-width="1.6"/></svg><span>Escolher fotos e vídeos</span><input type="file" multiple accept="image/*,video/*" data-olhar-arquivos></label>
+            <p class="olhar-summary" aria-live="polite" data-olhar-resumo></p>
+            </div>
+            <ul class="olhar-list" data-olhar-lista></ul>
+            <ul class="olhar-tips" data-olhar-dicas>
+              <li>Vídeos curtos (até 1 minuto) enviam mais rápido.</li>
+              <li>Deixe esta tela aberta até aparecer “Enviado”.</li>
+              <li>Até 300 MB por arquivo.</li>
+            </ul>
+          </div>
+          <div class="olhar-state" data-olhar-state="depois" hidden>
+            <span class="olhar-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.2-1.7A1.5 1.5 0 0 1 10.5 3.7h3a1.5 1.5 0 0 1 1.2.6L15.9 6h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12.5" r="3.6" stroke="currentColor" stroke-width="1.6"/></svg></span>
+            <p class="olhar-kicker">Obrigado por compartilhar!</p>
+            <p class="olhar-text">O envio foi encerrado em 20 de dezembro. Em breve, algumas das fotos e vídeos que vocês enviaram vão aparecer em Bastidores.</p>
+          </div>
+        </div>
+        <p class="olhar-privacy reveal is-visible">Quem tiver o link da pasta poderá ver os arquivos. A equipe poderá selecionar registros para a aba Bastidores. Envie apenas fotos e vídeos que você tem autorização para compartilhar.</p>
+      </div>
+    </section></div></div><div class="shade"></div></article><article class="page" id="p-fim" data-pid="fim" data-toc="" aria-label="Página 15"><div class="pg-scroll"><div class="pg-in endp"><img src="images/logo-renascer.webp" alt="Renascer Jundiaí"><p class="thx">Obrigado por estar com a gente!</p>
+<p>Quando o Céu Tocou a Terra · Cantata de Natal 2026</p><button type="button" class="again" data-ir="0">Voltar ao início</button></div></div><div class="shade"></div></article></div>
+<div class="bar"><div class="bar-in">
+  <button type="button" class="arrow" id="prev" aria-label="Página anterior">‹</button>
+  <div class="cnt" id="cnt"></div>
+  <button type="button" class="send" id="send"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.2-1.7A1.5 1.5 0 0 1 10.5 3.7h3a1.5 1.5 0 0 1 1.2.6L15.9 6h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12.5" r="3.6" stroke="currentColor" stroke-width="1.8"/></svg>Enviar</button>
+  <button type="button" class="arrow" id="next" aria-label="Próxima página">›</button>
+</div></div>
+<script>
+    // Livreto folheável: cada página vira sobre a lombada (esquerda), arrastando com o dedo ou pelas setas.
+    (() => {
+      const book = document.getElementById('book');
+      const pages = [...book.querySelectorAll('.page')];
+      const N = pages.length;
+      const cnt = document.getElementById('cnt'), prev = document.getElementById('prev'), next = document.getElementById('next');
+      const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let cur = 0, ocupado = false;
+      const nomes = pages.map((p, i) => p.dataset.toc || (i ? pages.slice(0, i).reverse().find(x => x.dataset.toc)?.dataset.toc : 'Capa'));
+      const pintar = () => {
+        pages.forEach((p, i) => {
+          p.style.zIndex = i < cur ? N + i : N - i;
+          p.classList.toggle('flipped', i < cur);
+          if (i >= cur) { p.style.transform = ''; p.style.visibility = ''; }
+          p.setAttribute('aria-hidden', i === cur ? 'false' : 'true');
+          p.inert = i !== cur;
+        });
+        cnt.innerHTML = '<b>' + nomes[cur] + '</b>' + (cur + 1) + ' / ' + N;
+        prev.disabled = cur === 0; next.disabled = cur === N - 1;
+        try { history.replaceState(null, '', location.pathname + location.search + '#' + pages[cur].dataset.pid); } catch (x) {}
+      };
+      // anima uma página (frente: 0 → -180; volta: -180 → 0)
+      const girar = (p, de, ate, ms) => new Promise(ok => {
+        if (reduz) { ok(); return; }
+        const sh = p.querySelector('.shade'); const t0 = performance.now();
+        p.style.visibility = 'visible';
+        const passo = agora => {
+          const k = Math.min(1, (agora - t0) / ms), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+          const a = de + (ate - de) * e;
+          p.style.transform = 'rotateY(' + a + 'deg)';
+          sh.style.opacity = Math.sin(Math.min(1, Math.abs(a) / 180) * Math.PI) * .9;
+          if (k < 1) requestAnimationFrame(passo); else { sh.style.opacity = 0; ok(); }
+        };
+        requestAnimationFrame(passo);
+      });
+      const ir = async (alvo, ms = 620) => {
+        alvo = Math.max(0, Math.min(N - 1, alvo));
+        if (alvo === cur || ocupado) return;
+        ocupado = true;
+        const passos = Math.abs(alvo - cur), dur = passos > 1 ? Math.max(260, ms / Math.sqrt(passos)) : ms;
+        while (cur !== alvo) {
+          if (alvo > cur) {
+            const p = pages[cur]; p.style.zIndex = 3 * N; p.classList.remove('flipped');
+            await girar(p, 0, -180, dur); cur++;
+          } else {
+            const p = pages[cur - 1]; p.classList.remove('flipped'); p.style.zIndex = 3 * N;
+            await girar(p, -180, 0, dur); cur--;
+          }
+          pintar();
+        }
+        pages[cur].querySelector('.pg-scroll').scrollTop = 0;
+        ocupado = false;
+      };
+      prev.onclick = () => ir(cur - 1); next.onclick = () => ir(cur + 1);
+      document.getElementById('send').onclick = () => ir(pages.findIndex(p => p.dataset.pid === 'enviar'));
+      document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') ir(cur + 1); if (e.key === 'ArrowLeft') ir(cur - 1); });
+      book.addEventListener('click', e => { const b = e.target.closest('[data-ir]'); if (b) ir(+b.dataset.ir); });
+      // sumário
+      const toc = document.getElementById('toc');
+      pages.forEach((p, i) => { if (!p.dataset.toc || i < 2) return;
+        const li = document.createElement('li'); const b = document.createElement('button'); b.type = 'button'; b.dataset.ir = i;
+        b.innerHTML = '<em style="font-style:normal" class="' + (p.dataset.pid === 'enviar' ? 'hl' : '') + '"></em><span>' + (i + 1) + '</span>';
+        b.querySelector('em').textContent = p.dataset.toc; li.append(b); toc.append(li); });
+      // arrastar para virar (o dedo leva a página)
+      let x0 = 0, y0 = 0, arr = null, ang = 0, larg = 1, t0 = 0;
+      book.addEventListener('pointerdown', e => { if (ocupado || e.target.closest('input,button,label,textarea,a')) return; x0 = e.clientX; y0 = e.clientY; arr = 'talvez'; t0 = performance.now(); larg = book.clientWidth; });
+      book.addEventListener('pointermove', e => {
+        if (!arr) return;
+        const dx = e.clientX - x0, dy = e.clientY - y0;
+        if (arr === 'talvez') {
+          if (Math.abs(dx) < 12 && Math.abs(dy) < 12) return;
+          if (Math.abs(dy) > Math.abs(dx)) { arr = null; return; }
+          arr = dx < 0 ? (cur < N - 1 ? 'frente' : null) : (cur > 0 ? 'volta' : null);
+          if (!arr) return;
+          const p = arr === 'frente' ? pages[cur] : pages[cur - 1];
+          p.classList.remove('flipped'); p.style.visibility = 'visible'; p.style.zIndex = 3 * N;
+          book.setPointerCapture?.(e.pointerId);
+        }
+        const k = Math.max(0, Math.min(1, Math.abs(dx) / (larg * .9)));
+        ang = arr === 'frente' ? -180 * k : -180 * (1 - k);
+        const p = arr === 'frente' ? pages[cur] : pages[cur - 1];
+        p.style.transform = 'rotateY(' + ang + 'deg)';
+        p.querySelector('.shade').style.opacity = Math.sin(Math.abs(ang) / 180 * Math.PI) * .9;
+      });
+      const soltar = async e => {
+        if (!arr || arr === 'talvez') { arr = null; return; }
+        const dir = arr; arr = null; ocupado = true;
+        const rapido = performance.now() - t0 < 280;
+        const p = dir === 'frente' ? pages[cur] : pages[cur - 1];
+        const completa = dir === 'frente' ? (ang < -60 || rapido) : (ang > -120 || rapido);
+        const alvoA = dir === 'frente' ? (completa ? -180 : 0) : (completa ? 0 : -180);
+        await girar(p, ang, alvoA, 360);
+        if (completa) cur += dir === 'frente' ? 1 : -1;
+        pintar(); ocupado = false;
+      };
+      book.addEventListener('pointerup', soltar); book.addEventListener('pointercancel', soltar);
+      // tamanho da letra nas músicas
+      document.querySelectorAll('.song').forEach(s => {
+        const aa = document.createElement('div'); aa.className = 'aa';
+        aa.innerHTML = '<button type="button" data-ly="1.14rem">A</button><button type="button" data-ly="1.4rem">A+</button>';
+        s.prepend(aa);
+      });
+      book.addEventListener('click', e => { const b = e.target.closest('[data-ly]'); if (!b) return;
+        document.documentElement.style.setProperty('--ly', b.dataset.ly);
+        try { localStorage.setItem('livreto-ly', b.dataset.ly); } catch (x) {} });
+      try { const v = localStorage.getItem('livreto-ly'); if (v) document.documentElement.style.setProperty('--ly', v); } catch (x) {}
+      // abre na página do link (#enviar, #musica-3...)
+      const h = location.hash.slice(1); const k = pages.findIndex(p => p.dataset.pid === h);
+      cur = k > 0 ? k : 0; pintar();
+      addEventListener('hashchange', () => { const i = pages.findIndex(p => p.dataset.pid === location.hash.slice(1)); if (i >= 0 && i !== cur) ir(i); });
+    })();
+
+    // Seu Olhar: os convidados enviam fotos e vídeos direto para uma pasta do Google Drive
+    // (via um script do Google na conta da equipe). Envio em partes, com progresso e novas tentativas.
+    (() => {
+      const root = document.querySelector('[data-olhar]');
+      if (!root) return;
+      const INICIO = Date.UTC(2026, 11, 17, 3), FIM = Date.UTC(2026, 11, 21, 3);   // 17/12 00:00 a 20/12 23:59 (Brasília)
+      const LIMITE = 300 * 1024 * 1024, PARTE = 8 * 1024 * 1024;
+      const estados = [...root.querySelectorAll('[data-olhar-state]')];
+      const mostrar = nome => estados.forEach(e => { e.hidden = e.dataset.olharState !== nome; });
+      const agora = Date.now();
+      const estado = agora < INICIO ? 'antes' : agora < FIM ? 'aberto' : 'depois';
+      mostrar(estado);
+      if (estado === 'antes') {
+        // Contagem regressiva ao vivo; à 00h00 de 17/12 a página recarrega e o botão libera.
+        const cd = k => root.querySelector(`[data-cd="${k}"]`), dois = n => String(n).padStart(2, '0');
+        const tique = () => {
+          const falta = INICIO - Date.now();
+          if (falta <= 0) { location.reload(); return; }
+          const s = Math.floor(falta / 1000);
+          cd('d').textContent = Math.floor(s / 86400); cd('h').textContent = dois(Math.floor(s / 3600) % 24);
+          cd('m').textContent = dois(Math.floor(s / 60) % 60); cd('s').textContent = dois(s % 60);
+        };
+        tique(); setInterval(tique, 1000);
+        return;
+      }
+      if (estado !== 'aberto') return;
+
+      const entrada = root.querySelector('[data-olhar-arquivos]');
+      const lista = root.querySelector('[data-olhar-lista]');
+      const resumo = root.querySelector('[data-olhar-resumo]');
+      const nome = root.querySelector('[data-olhar-nome]');
+      const form = root.querySelector('[data-olhar-form]'), dicas = root.querySelector('[data-olhar-dicas]');
+      const pronto = root.querySelector('[data-olhar-done]'), prontoTexto = root.querySelector('[data-olhar-done-texto]');
+      let lote = { fotos: 0, videos: 0 };
+      const fila = []; let enviando = false;
+      const VIDEO = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m16 10 5-3v10l-5-3" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+      const ERROS = { fechado: 'O envio está fechado no momento.', tamanho: 'Arquivo maior que 300 MB. Envie um vídeo mais curto.', tipo: 'Envie apenas fotos ou vídeos.' };
+      const tamanhoTexto = b => b > 1048576 ? (b / 1048576).toFixed(b > 104857600 ? 0 : 1).replace('.', ',') + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+      const esperar = ms => new Promise(r => setTimeout(r, ms));
+      const atualizarResumo = () => {
+        const total = fila.length, prontos = fila.filter(i => i.estado === 'ok').length, erros = fila.filter(i => i.estado === 'erro').length;
+        if (!total) { resumo.textContent = ''; return; }
+        resumo.textContent = prontos === total ? (total > 1 ? `Pronto! ${total} arquivos enviados. Obrigado!` : 'Pronto! Arquivo enviado. Obrigado!')
+          : `${prontos} de ${total} enviados` + (erros ? ` · ${erros} com erro` : '') + (enviando ? ' · enviando…' : '');
+      };
+      const pintar = (item, fracao, texto, classe) => {
+        item.barra.style.width = Math.round(fracao * 100) + '%';
+        item.texto.innerHTML = texto;
+        item.el.classList.toggle('is-done', classe === 'ok'); item.el.classList.toggle('is-error', classe === 'erro');
+      };
+      const adicionar = arquivo => {
+        const el = document.createElement('li'); el.className = 'olhar-item';
+        const thumb = document.createElement('div'); thumb.className = 'olhar-thumb';
+        if (arquivo.type.startsWith('image/') && !/hei[cf]/i.test(arquivo.type)) { const img = new Image(); img.alt = ''; img.src = URL.createObjectURL(arquivo); img.onload = () => URL.revokeObjectURL(img.src); thumb.append(img); }
+        else thumb.innerHTML = VIDEO;
+        el.innerHTML = '<div class="olhar-file"><div class="olhar-file-name"></div><div class="olhar-bar"><i></i></div><div class="olhar-status"><b>Na fila</b><span></span></div></div>';
+        el.prepend(thumb);
+        el.querySelector('.olhar-file-name').textContent = arquivo.name;
+        el.querySelector('.olhar-status span').textContent = tamanhoTexto(arquivo.size);
+        lista.append(el);
+        const item = { arquivo, el, barra: el.querySelector('.olhar-bar i'), texto: el.querySelector('.olhar-status b'), estado: 'fila' };
+        if (arquivo.size > LIMITE) { item.estado = 'erro'; pintar(item, 0, ERROS.tamanho, 'erro'); }
+        fila.push(item);
+      };
+      // Envia um trecho do arquivo para o link do Drive; resolve com o status HTTP.
+      const enviarParte = (link, arquivo, inicio, fim, item) => new Promise((ok, falha) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('PUT', link);
+        xhr.setRequestHeader('Content-Range', `bytes ${inicio}-${fim - 1}/${arquivo.size}`);
+        xhr.upload.onprogress = e => {
+          const bytes = Math.min(inicio + e.loaded, fim);
+          const tempo = (performance.now() - item.inicioEnvio) / 1000;
+          const fracao = Math.min(.99, bytes / arquivo.size);
+          let info = 'Calculando tempo restante…';
+          if (tempo >= 1 && bytes > 0) {
+            const taxa = bytes / tempo;
+            const segundos = Math.max(1, Math.ceil((arquivo.size - bytes) / taxa));
+            const prazo = segundos < 60 ? segundos + ' s' : Math.floor(segundos / 60) + ' min ' + segundos % 60 + ' s';
+            const velocidade = taxa >= 1000000 ? (taxa / 1000000).toFixed(1).replace('.', ',') + ' MB/s' : Math.max(1, Math.round(taxa / 1000)) + ' KB/s';
+            info = velocidade + ' · Tempo restante estimado: ' + prazo;
+          }
+          pintar(item, fracao, 'Enviando… ' + Math.floor(fracao * 100) + '%<span class="olhar-ritmo">' + info + '</span>');
+        };
+        xhr.upload.onload = () => { if (fim === arquivo.size) pintar(item, .99, 'Confirmando no Drive…'); };
+        xhr.onload = () => ok(xhr.status);
+        xhr.onerror = xhr.ontimeout = () => falha(new Error('rede'));
+        xhr.send(arquivo.slice(inicio, fim));
+      });
+      const enviar = async item => {
+        const endpoint = root.dataset.endpoint;
+        if (!endpoint) throw new Error('O envio ainda está sendo configurado. Tente mais tarde.');
+        pintar(item, 0, 'Conectando ao Google Drive…');
+        const q = new URLSearchParams({ acao: 'iniciar', origem: location.origin, tamanho: item.arquivo.size, tipo: item.arquivo.type, arquivo: item.arquivo.name, nome: nome.value.trim() });
+        const r = await fetch(endpoint + (endpoint.includes('?') ? '&' : '?') + q).then(x => x.json());
+        if (!r.ok) throw new Error(ERROS[r.erro] || 'Não foi possível enviar agora.');
+        pintar(item, 0, 'Enviando…');
+        item.inicioEnvio = performance.now();
+        let inicio = 0;
+        while (inicio < item.arquivo.size) {
+          const fim = Math.min(inicio + PARTE, item.arquivo.size);
+          let status = 0;
+          for (let tentativa = 0; tentativa < 4; tentativa++) {
+            try { status = await enviarParte(r.link, item.arquivo, inicio, fim, item); if (status < 500) break; } catch (e) { status = 0; }
+            pintar(item, inicio / item.arquivo.size, 'Conexão instável, tentando de novo…');
+            await esperar(1500 * 2 ** tentativa);
+          }
+          if (status === 308 && fim < item.arquivo.size) { inicio = fim; continue; }
+          if (status === 200 || status === 201) return;
+          throw new Error('A conexão caiu. Toque em “Tentar de novo”.');
+        }
+      };
+      const processar = async () => {
+        if (enviando) return;
+        enviando = true; atualizarResumo();
+        const bloqueio = navigator.wakeLock?.request('screen').catch(() => null);
+        const trabalhar = async () => {
+         while (true) {
+          const item = fila.find(i => i.estado === 'fila');
+          if (!item) return;
+          item.estado = 'enviando';
+          try { await enviar(item); item.estado = 'ok'; pintar(item, 1, 'Enviado ✓', 'ok'); }
+          catch (e) {
+            item.estado = 'erro'; pintar(item, 0, e.message, 'erro');
+            if (Object.values(ERROS).includes(e.message)) { atualizarResumo(); continue; }   // tipo/tamanho/fechado: tentar de novo não resolve
+            const b = document.createElement('button'); b.type = 'button'; b.className = 'olhar-retry'; b.textContent = 'Tentar de novo';
+            b.onclick = () => { b.remove(); item.estado = 'fila'; pintar(item, 0, 'Na fila'); processar(); };
+            item.texto.after(b);
+          }
+          atualizarResumo();
+        }
+        };
+        await Promise.all([trabalhar(), trabalhar()]);
+        if (fila.some(i => i.estado === 'fila')) { enviando = false; return processar(); }
+        enviando = false; atualizarResumo();
+        bloqueio?.then(lock => lock?.release()).catch(() => {});
+        concluir();
+      };
+      const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+      const ehFoto = a => a.type.startsWith('image/') || /\.(jpe?g|png|hei[cf]|webp|gif)$/i.test(a.name);
+      // Quando a fila termina: os itens enviados e o formulário saem, e aparece a confirmação.
+      const concluir = () => {
+        if (fila.some(i => i.estado === 'fila' || i.estado === 'enviando')) return;
+        const novos = fila.filter(i => i.estado === 'ok');
+        if (!novos.length) return;
+        novos.forEach(i => { if (ehFoto(i.arquivo)) lote.fotos++; else lote.videos++; });
+        const partes = [lote.fotos && plural(lote.fotos, 'foto', 'fotos'), lote.videos && plural(lote.videos, 'vídeo', 'vídeos')].filter(Boolean);
+        const total = lote.fotos + lote.videos, erros = fila.filter(i => i.estado === 'erro').length;
+        prontoTexto.innerHTML = `${partes.join(' e ')} ${total === 1 ? 'chegou' : 'chegaram'} à equipe. Obrigado por compartilhar o seu olhar!`
+          + (erros ? `<small>${erros === 1 ? '1 arquivo não foi enviado' : erros + ' arquivos não foram enviados'}: veja abaixo.</small>` : '');
+        const saindo = [form, dicas, ...novos.map(i => i.el)];
+        if (pronto.hidden) saindo.forEach(el => el.classList.add('is-leaving'));
+        setTimeout(() => {
+          novos.forEach(i => { i.el.remove(); fila.splice(fila.indexOf(i), 1); });
+          form.hidden = dicas.hidden = true; saindo.forEach(el => el.classList.remove('is-leaving'));
+          resumo.textContent = '';
+          if (pronto.hidden) { pronto.hidden = false; pronto.focus({ preventScroll: true }); pronto.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        }, pronto.hidden ? 150 : 0);
+      };
+      root.querySelector('[data-olhar-mais]').addEventListener('click', () => {
+        pronto.hidden = true; form.hidden = dicas.hidden = false; lote = { fotos: 0, videos: 0 };
+        atualizarResumo(); entrada.focus();
+      });
+      entrada.addEventListener('change', () => { [...entrada.files].forEach(adicionar); entrada.value = ''; atualizarResumo(); processar(); });
+      window.addEventListener('beforeunload', e => { if (enviando) { e.preventDefault(); e.returnValue = ''; } });
+    })();
+</script>
+</body>
+</html>
