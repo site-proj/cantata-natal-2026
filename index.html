@@ -1176,19 +1176,19 @@
       <div class="wrap">
         <div class="rehearsal-feature-head reveal">
           <div class="rehearsal-feature-copy">
-            <div class="eyebrow">Ensaio de louvor · Toda semana</div>
+            <div class="eyebrow">Ensaio geral · 16/12</div>
             <h2>Sua voz faz parte desta noite.</h2>
-            <p>Os ensaios do Louvor acontecem às quartas-feiras, às 19h30. Vamos preparar juntos as canções da Cantata. Sua presença e sua voz fazem diferença.</p>
+            <p>Confira as músicas do ensaio geral de 16 de dezembro.</p>
           </div>
-          <div class="rehearsal-feature-time" aria-label="Ensaios de louvor às quartas-feiras, às 19h30">
-            <span>PRÓXIMO ENSAIO</span>
-            <strong id="next-rehearsal-date">18
-NOV</strong>
+          <div class="rehearsal-feature-time" aria-label="Ensaio geral de 16 de dezembro de 2026 às 19h30">
+            <span>ENSAIO GERAL</span>
+            <strong id="next-rehearsal-date">16
+DEZ</strong>
             <small>QUARTA-FEIRA · 19H30</small>
           </div>
         </div>
-        <div class="rehearsal-setlist-head"><h3>Repertório do próximo ensaio</h3></div>
-        <div class="rehearsal-video-grid reveal" aria-label="Músicas do próximo ensaio de louvor">
+        <div class="rehearsal-setlist-head"><h3>Repertório do ensaio geral</h3></div>
+        <div class="rehearsal-video-grid reveal" aria-label="Músicas do ensaio geral">
           <article class="rehearsal-video-card rehearsal-audio-card">
             <div class="rehearsal-video-cover rehearsal-audio-cover" role="img" aria-label="Capa de Prefiro Crer, de Vânia Marx">
               <div class="rehearsal-audio-cover-copy"><span>Cantata de Natal · 2026</span><strong>PREFIRO CRER</strong><em>VÂNIA MARX</em></div>
@@ -1229,7 +1229,7 @@ NOV</strong>
           </article>
         </div>
         <div class="rehearsal-setlist-head"><h3>Repassar</h3></div>
-        <div class="rehearsal-video-grid reveal" aria-label="Músicas para repassar no próximo ensaio de louvor">
+        <div class="rehearsal-video-grid reveal" aria-label="Músicas para repassar no ensaio geral">
           <article class="rehearsal-video-card rehearsal-audio-card">
               <div class="rehearsal-video-cover rehearsal-audio-cover" role="img" aria-label="Capa de O Azeite, de Isadora Pompeo">
                 <div class="rehearsal-audio-cover-copy"><span>Cantata de Natal · 2026</span><strong>O AZEITE</strong><em>ISADORA POMPEO</em></div>
@@ -1874,27 +1874,6 @@ NOV</strong>
   </main>
   <footer><div class="wrap footer-inner"><p>Quando o Céu Tocou a Terra</p><p>Cantata de Natal · 2026 · Renascer Jundiaí</p></div></footer>
   <script>
-    (() => {
-      const dateElement = document.getElementById('next-rehearsal-date');
-      if (!dateElement) return;
-      const parts = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'America/Sao_Paulo', year: 'numeric', month: 'numeric', day: 'numeric',
-        weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-      }).formatToParts(new Date()).reduce((values, part) => (values[part.type] = part.value, values), {});
-      const weekdayNumbers = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
-      const todayWeekday = weekdayNumbers[parts.weekday];
-      let daysUntilWednesday = (3 - todayWeekday + 7) % 7;
-      if (daysUntilWednesday === 0 && (Number(parts.hour) > 19 || (Number(parts.hour) === 19 && Number(parts.minute) >= 30))) daysUntilWednesday = 7;
-      const nextDate = new Date(Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day) + daysUntilWednesday, 12));
-      const dateParts = new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC', day: '2-digit', month: 'short' }).formatToParts(nextDate);
-      const day = dateParts.find(part => part.type === 'day')?.value;
-      const month = dateParts.find(part => part.type === 'month')?.value.replace('.', '').toLocaleUpperCase('pt-BR');
-      const fullDate = new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(nextDate);
-      dateElement.textContent = `${day}\n${month}`;
-      dateElement.setAttribute('aria-label', `Próximo ensaio: ${fullDate}, às 19h30`);
-      dateElement.title = `Próximo ensaio: ${fullDate}, às 19h30`;
-    })();
-
     if ('IntersectionObserver' in window) {
       const rehearsalAudioObserver = new IntersectionObserver((entries, observer) => {
         for (const entry of entries) {
@@ -2394,7 +2373,7 @@ NOV</strong>
         prev:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="5" width="2.6" height="14" rx="1"/><path d="M20 5.9v12.2a.9.9 0 0 1-1.38.76L9.5 13.06a1.25 1.25 0 0 1 0-2.12l9.12-5.8A.9.9 0 0 1 20 5.9Z"/></svg>',
         next:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="17.4" y="5" width="2.6" height="14" rx="1"/><path d="M4 5.9v12.2a.9.9 0 0 0 1.38.76l9.12-5.8a1.25 1.25 0 0 0 0-2.12l-9.12-5.8A.9.9 0 0 0 4 5.9Z"/></svg>' };
       const grupoDe = card => { const g = card.parentElement; if (g.closest('.rehearsal-library')) return 'Outras canções da Cantata';
-        return /repassar/i.test(g.getAttribute('aria-label') || '') ? 'Repassar' : 'Próximo ensaio'; };
+        return /repassar/i.test(g.getAttribute('aria-label') || '') ? 'Repassar' : 'Ensaio geral'; };
       const rotulo = t => /letra/i.test(t) ? 'Letra' : /cifra/i.test(t) ? 'Cifra' : /original/i.test(t) ? 'Original' : t;
       // 1) dados de cada música
       const musicas = cartoes.map((card, i) => {
