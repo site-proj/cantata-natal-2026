@@ -2259,7 +2259,7 @@ DEZ</strong>
             const segundos = Math.max(1, Math.ceil((arquivo.size - bytes) / taxa));
             const prazo = segundos < 60 ? segundos + ' s' : Math.floor(segundos / 60) + ' min ' + segundos % 60 + ' s';
             const velocidade = taxa >= 1000000 ? (taxa / 1000000).toFixed(1).replace('.', ',') + ' MB/s' : Math.max(1, Math.round(taxa / 1000)) + ' KB/s';
-            info = velocidade + ' · Restam cerca de ' + prazo;
+            info = velocidade + ' · Tempo restante estimado: ' + prazo;
           }
           pintar(item, fracao, 'Enviando… ' + Math.floor(fracao * 100) + '%<span class="olhar-ritmo">' + info + '</span>');
         };
