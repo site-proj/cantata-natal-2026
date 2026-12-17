@@ -811,7 +811,8 @@
     .olhar-file-name { overflow:hidden; color:var(--ivory); font-size:.88rem; text-overflow:ellipsis; white-space:nowrap; }
     .olhar-bar { height:6px; margin:7px 0 5px; overflow:hidden; border-radius:999px; background:rgba(255,255,255,.08); }
     .olhar-bar i { display:block; width:0; height:100%; border-radius:inherit; background:linear-gradient(90deg,#c9a35e,#f6dfa9); transition:width .25s ease; }
-    .olhar-status { display:flex; justify-content:space-between; gap:8px; color:var(--muted); font-size:.76rem; }
+    .olhar-ritmo { display:block; color:var(--muted); font-size:.78rem; margin-top:5px; font-variant-numeric:tabular-nums; }
+    .olhar-status { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; color:var(--muted); font-size:.76rem; }
     .olhar-item.is-done .olhar-bar i { background:#8fcf8f; }
     .olhar-item.is-done .olhar-status b { color:#a6dfa6; }
     .olhar-item.is-error { border-color:rgba(230,120,100,.5); }
@@ -2248,7 +2249,20 @@ DEZ</strong>
         const xhr = new XMLHttpRequest();
         xhr.open('PUT', link);
         xhr.setRequestHeader('Content-Range', `bytes ${inicio}-${fim - 1}/${arquivo.size}`);
-        xhr.upload.onprogress = e => pintar(item, (inicio + e.loaded) / arquivo.size, 'Enviando… ' + Math.floor((inicio + e.loaded) / arquivo.size * 100) + '%');
+        xhr.upload.onprogress = e => {
+          const bytes = Math.min(inicio + e.loaded, fim);
+          const tempo = (performance.now() - item.inicioEnvio) / 1000;
+          const fracao = Math.min(.99, bytes / arquivo.size);
+          let info = 'Calculando tempo restante…';
+          if (tempo >= 1 && bytes > 0) {
+            const taxa = bytes / tempo;
+            const segundos = Math.max(1, Math.ceil((arquivo.size - bytes) / taxa));
+            const prazo = segundos < 60 ? segundos + ' s' : Math.floor(segundos / 60) + ' min ' + segundos % 60 + ' s';
+            const velocidade = taxa >= 1000000 ? (taxa / 1000000).toFixed(1).replace('.', ',') + ' MB/s' : Math.max(1, Math.round(taxa / 1000)) + ' KB/s';
+            info = velocidade + ' · Restam cerca de ' + prazo;
+          }
+          pintar(item, fracao, 'Enviando… ' + Math.floor(fracao * 100) + '%<span class="olhar-ritmo">' + info + '</span>');
+        };
         xhr.upload.onload = () => { if (fim === arquivo.size) pintar(item, .99, 'Confirmando no Drive…'); };
         xhr.onload = () => ok(xhr.status);
         xhr.onerror = xhr.ontimeout = () => falha(new Error('rede'));
@@ -2262,6 +2276,7 @@ DEZ</strong>
         const r = await fetch(endpoint + (endpoint.includes('?') ? '&' : '?') + q).then(x => x.json());
         if (!r.ok) throw new Error(ERROS[r.erro] || 'Não foi possível enviar agora.');
         pintar(item, 0, 'Enviando…');
+        item.inicioEnvio = performance.now();
         let inicio = 0;
         while (inicio < item.arquivo.size) {
           const fim = Math.min(inicio + PARTE, item.arquivo.size);
