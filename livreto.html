@@ -164,14 +164,41 @@ h1 .terra { margin-top: 7px; font-size: clamp(5rem, 22vw, 7rem); }
 .again { margin:16px auto 0; padding:12px 20px; border:1px solid rgba(223,187,119,.6); border-radius:999px; background:none; color:var(--gold); font:700 .95rem var(--sans); }
 /* barra inferior */
 .bar { position:fixed; left:0; right:0; bottom:0; height:calc(var(--bar) + env(safe-area-inset-bottom)); padding-bottom:env(safe-area-inset-bottom); background:rgba(12,10,8,.96); border-top:1px solid rgba(223,187,119,.18); }
-.bar-in { max-width:620px; height:var(--bar); margin:0 auto; display:grid; grid-template-columns:52px 1fr auto 52px; align-items:center; gap:8px; padding:0 10px; }
+.bar-in { max-width:620px; height:var(--bar); margin:0 auto; display:grid; grid-template-columns:48px 48px 1fr auto 48px; align-items:center; gap:8px; padding:0 10px; }
 .bar button { height:44px; border:1px solid rgba(223,187,119,.3); border-radius:12px; background:none; color:var(--ivory); font:600 .9rem var(--sans); cursor:pointer; }
 .bar .arrow { font-size:1.5rem; line-height:1; }
 .bar button:disabled { opacity:.25; }
-.bar .cnt { text-align:center; color:var(--muted); font-size:.82rem; font-variant-numeric:tabular-nums; }
+.bar .cnt { min-width:0; overflow:hidden; text-align:center; color:var(--muted); font-size:.82rem; font-variant-numeric:tabular-nums; }
 .bar .cnt b { display:block; color:var(--ivory); font-size:.9rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .bar .send { display:flex; align-items:center; gap:6px; padding:0 12px; background:linear-gradient(180deg,#f1d79f,#d9b06a); border:0; color:#1b140c; }
 .bar .send svg { width:18px; height:18px; }
+.bar .notes { display:grid; place-items:center; color:var(--gold); }
+.bar .notes svg { width:21px; height:21px; }
+/* atalhos para as músicas */
+.jump { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:6px; padding-top:14px; border-top:1px dashed rgba(223,187,119,.22); color:var(--muted); font-size:.84rem; }
+.jump-link { padding:9px 14px; border:1px solid rgba(223,187,119,.45); border-radius:999px; background:rgba(223,187,119,.06); color:var(--gold); font:700 .85rem var(--sans); white-space:nowrap; }
+.go-songs { display:grid; grid-template-columns:1fr auto; align-items:center; width:100%; margin-top:8px; padding:16px 18px; border:0; border-radius:16px; background:linear-gradient(180deg,#f1d79f,#d9b06a); color:#1b140c; text-align:left; box-shadow:0 10px 28px rgba(0,0,0,.4), 0 0 22px rgba(223,187,119,.25); font-family:var(--sans); }
+.go-songs span { font-weight:700; font-size:1.08rem; }
+.go-songs small { grid-row:2; font-size:.82rem; opacity:.75; }
+.go-songs b { grid-row:1 / span 2; grid-column:2; font-size:1.6rem; }
+/* folha "Ir para" */
+.sheet { position:fixed; inset:0; z-index:50; }
+.sheet[hidden] { display:none; }
+.sheet-bg { position:absolute; inset:0; background:rgba(0,0,0,.55); opacity:0; transition:opacity .28s ease; }
+.sheet-panel { position:absolute; left:50%; bottom:0; width:min(620px,100%); max-height:82svh; display:flex; flex-direction:column; transform:translate(-50%,100%); transition:transform .34s cubic-bezier(.2,.8,.2,1); padding:8px 0 calc(10px + env(safe-area-inset-bottom)); border-radius:20px 20px 0 0; border-top:1px solid rgba(223,187,119,.3); background:linear-gradient(180deg,#1f1810,#120e0a); box-shadow:0 -14px 40px rgba(0,0,0,.6); }
+.sheet.open .sheet-bg { opacity:1; } .sheet.open .sheet-panel { transform:translate(-50%,0); }
+.grab { width:42px; height:4px; margin:4px auto 8px; border-radius:4px; background:rgba(223,187,119,.4); }
+.sheet-head { display:flex; align-items:center; justify-content:space-between; padding:0 20px 6px; }
+.sheet-head h3 { margin:0; font-family:var(--serif); font-weight:500; font-size:1.2rem; letter-spacing:.06em; }
+.sheet-x { width:40px; height:40px; border:0; background:none; color:var(--ivory); font-size:1.7rem; line-height:1; }
+.sheet-list { overflow-y:auto; padding:4px 12px 6px; }
+.sheet-list h4 { margin:12px 10px 4px; color:var(--gold); font:700 .7rem var(--sans); letter-spacing:.2em; text-transform:uppercase; }
+.sheet-list button { display:grid; grid-template-columns:34px 1fr auto; align-items:center; gap:10px; width:100%; min-height:50px; padding:8px 10px; border:0; border-radius:12px; background:none; color:var(--ivory); font:500 1rem var(--sans); text-align:left; }
+.sheet-list button .n { color:var(--gold); font-family:var(--serif); }
+.sheet-list button small { color:var(--muted); font-size:.78rem; }
+.sheet-list button.atual { background:rgba(223,187,119,.12); box-shadow:inset 0 0 0 1px rgba(223,187,119,.35); }
+.sheet-list button.atual small { color:var(--gold); }
+.sheet-list .hl { color:#f3d79c; font-weight:700; }
 .aa { position:absolute; right:16px; top:20px; z-index:2; display:flex; gap:6px; }
 .aa button { width:40px; height:34px; border:1px solid var(--line); border-radius:9px; background:rgba(0,0,0,.25); color:var(--ivory); font:700 .85rem var(--sans); }
 @media (prefers-reduced-motion: reduce) { .hint b { animation:none; } }
@@ -257,8 +284,10 @@ h1 .terra { margin-top: 7px; font-size: clamp(5rem, 22vw, 7rem); }
           <h1 aria-label="Quando o Céu Tocou a Terra"><span class="hero-title-line hero-title-sky">Quando o Céu</span><span class="hero-title-line hero-title-earth">Tocou a</span><span class="terra-title terra-title-mobile" aria-hidden="true"><img class="terra-writing" src="images/terra-lettering.webp" alt=""><span class="terra-sweep-mobile"></span></span></h1>
           <div class="cv-hint hint"><span>Arraste a página</span><b>›</b></div></div></div></section></div><div class="shade"></div></article><article class="page" id="p-boas-vindas" data-pid="boas-vindas" data-toc="Boas-vindas e sumário" aria-label="Página 2"><div class="pg-scroll"><div class="pg-in"><div class="eyebrow">Antes de começar</div><h2>Bem-vindo à Cantata</h2><ul class="tips"><li><i>✦</i><span>Deixe o celular no <b>silencioso</b> e com o <b>brilho baixo</b>.</span></li><li><i>✦</i><span>As <b>letras</b> estão neste livreto: cante com a gente.</span></li><li><i>✦</i><span>Registrou um momento? <b>Envie suas fotos e vídeos</b> pelo livreto, até 20/12.</span></li></ul><div class="eyebrow" style="margin-top:26px">Sumário</div><ol class="toc" id="toc"></ol></div></div><div class="shade"></div></article><article class="page" id="p-historia" data-pid="historia" data-toc="A história" aria-label="Página 3"><div class="pg-scroll"><div class="pg-in"><div class="eyebrow">A história · do tempo de Eliseu a Belém</div><h2>A maior promessa</h2>
 <p class="lead">Os milagres de Eliseu apontavam para Jesus, a maior promessa de Deus. O azeite que sustenta, o filho que chega e a vida restaurada são sinais de uma esperança ainda maior.</p>
-<ol class="story"><li><span class="sn">00</span><div><h3>Prólogo · Antes de Belém</h3><p>Em meio à escuridão, o narrador apresenta uma história de promessas, espera e milagres. Eliseu recorda o impossível que testemunhou e afirma que Deus continua agindo.</p></div></li><li><span class="sn">01</span><div><h3>Quando tudo parece pouco</h3><p>Uma viúva teme perder os filhos. Com fé, entrega o pouco azeite que tem; Deus o multiplica e provê o necessário.</p></div></li><li><span class="sn">02</span><div><h3>Quando a promessa parece impossível</h3><p>A mulher sunamita, que já havia deixado de esperar, recebe de Eliseu a promessa de um filho. No tempo determinado, o menino nasce.</p></div></li><li><span class="sn">03</span><div><h3>Quando a promessa é testada</h3><p>O menino adoece e morre. A sunamita permanece firme; Eliseu ora, e a criança volta à vida. Mais uma vez, a morte não tem a última palavra.</p></div></li><li><span class="sn">04</span><div><h3>A espera de toda uma humanidade</h3><p>Eliseu compreende que o azeite, o filho e a vida restaurada apontavam para uma fonte, uma vida e um Filho ainda maiores.</p></div></li></ol></div></div><div class="shade"></div></article><article class="page" id="p-historia-2" data-pid="historia-2" data-toc="" aria-label="Página 4"><div class="pg-scroll"><div class="pg-in"><div class="eyebrow">A história · continuação</div><h2>Até Belém</h2>
-<ol class="story"><li><span class="sn">05</span><div><h3>A promessa se aproxima</h3><p>Após séculos de espera, Maria e José seguem confiando. A simplicidade do caminho prepara o coração para a chegada do Rei.</p></div></li><li><span class="sn">06</span><div><h3>Belém</h3><p>A promessa deixa de ser apenas esperada: Jesus nasce numa manjedoura. Naquela noite, o Céu toca a Terra.</p></div></li><li><span class="sn">07</span><div><h3>Agora eu entendo</h3><p>Eliseu contempla Jesus e reconhece: tudo o que Deus fez por meio de sua história apontava para uma esperança que jamais falharia.</p></div></li><li><span class="sn">08</span><div><h3>A maior promessa</h3><p>Todos se reúnem para declarar que Deus não se esquece de Suas promessas. O maior milagre é Deus entrar na nossa história: Jesus é a promessa cumprida.</p></div></li></ol></div></div><div class="shade"></div></article><article class="page" id="p-musica-1" data-pid="musica-1" data-toc="01 · Jesus" aria-label="Página 5"><div class="pg-scroll"><div class="pg-in song">
+<ol class="story"><li><span class="sn">00</span><div><h3>Prólogo · Antes de Belém</h3><p>Em meio à escuridão, o narrador apresenta uma história de promessas, espera e milagres. Eliseu recorda o impossível que testemunhou e afirma que Deus continua agindo.</p></div></li><li><span class="sn">01</span><div><h3>Quando tudo parece pouco</h3><p>Uma viúva teme perder os filhos. Com fé, entrega o pouco azeite que tem; Deus o multiplica e provê o necessário.</p></div></li><li><span class="sn">02</span><div><h3>Quando a promessa parece impossível</h3><p>A mulher sunamita, que já havia deixado de esperar, recebe de Eliseu a promessa de um filho. No tempo determinado, o menino nasce.</p></div></li><li><span class="sn">03</span><div><h3>Quando a promessa é testada</h3><p>O menino adoece e morre. A sunamita permanece firme; Eliseu ora, e a criança volta à vida. Mais uma vez, a morte não tem a última palavra.</p></div></li><li><span class="sn">04</span><div><h3>A espera de toda uma humanidade</h3><p>Eliseu compreende que o azeite, o filho e a vida restaurada apontavam para uma fonte, uma vida e um Filho ainda maiores.</p></div></li></ol>
+<div class="jump"><span>Continua na próxima página</span><button type="button" class="jump-link" data-ir-pid="musica-1">Pular para as músicas ♪</button></div></div></div><div class="shade"></div></article><article class="page" id="p-historia-2" data-pid="historia-2" data-toc="" aria-label="Página 4"><div class="pg-scroll"><div class="pg-in"><div class="eyebrow">A história · continuação</div><h2>Até Belém</h2>
+<ol class="story"><li><span class="sn">05</span><div><h3>A promessa se aproxima</h3><p>Após séculos de espera, Maria e José seguem confiando. A simplicidade do caminho prepara o coração para a chegada do Rei.</p></div></li><li><span class="sn">06</span><div><h3>Belém</h3><p>A promessa deixa de ser apenas esperada: Jesus nasce numa manjedoura. Naquela noite, o Céu toca a Terra.</p></div></li><li><span class="sn">07</span><div><h3>Agora eu entendo</h3><p>Eliseu contempla Jesus e reconhece: tudo o que Deus fez por meio de sua história apontava para uma esperança que jamais falharia.</p></div></li><li><span class="sn">08</span><div><h3>A maior promessa</h3><p>Todos se reúnem para declarar que Deus não se esquece de Suas promessas. O maior milagre é Deus entrar na nossa história: Jesus é a promessa cumprida.</p></div></li></ol>
+<button type="button" class="go-songs" data-ir-pid="musica-1"><span>Ir para as músicas</span><small>9 músicas para cantar junto</small><b aria-hidden="true">→</b></button></div></div><div class="shade"></div></article><article class="page" id="p-musica-1" data-pid="musica-1" data-toc="01 · Jesus" aria-label="Página 5"><div class="pg-scroll"><div class="pg-in song">
   <div class="eyebrow">Música 1 de 9</div>
   <h2><span class="num">01</span>Jesus</h2>
   <div class="by">Fabinho (autoral) </div>
@@ -356,10 +385,19 @@ h1 .terra { margin-top: 7px; font-size: clamp(5rem, 22vw, 7rem); }
 <p>Quando o Céu Tocou a Terra · Cantata de Natal 2026</p><button type="button" class="again" data-ir="0">Voltar ao início</button></div></div><div class="shade"></div></article></div>
 <div class="bar"><div class="bar-in">
   <button type="button" class="arrow" id="prev" aria-label="Página anterior">‹</button>
+  <button type="button" class="notes" id="menu" aria-label="Músicas e sumário" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V5.5l11-2V16" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.6" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="16" r="2.6" stroke="currentColor" stroke-width="1.8"/></svg></button>
   <div class="cnt" id="cnt"></div>
   <button type="button" class="send" id="send"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.2-1.7A1.5 1.5 0 0 1 10.5 3.7h3a1.5 1.5 0 0 1 1.2.6L15.9 6h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12.5" r="3.6" stroke="currentColor" stroke-width="1.8"/></svg>Enviar</button>
   <button type="button" class="arrow" id="next" aria-label="Próxima página">›</button>
 </div></div>
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-bg" data-fechar></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-t">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sheet-head"><h3 id="sheet-t">Ir para</h3><button type="button" class="sheet-x" data-fechar aria-label="Fechar">×</button></div>
+    <nav class="sheet-list" id="sheet-list"></nav>
+  </div>
+</div>
 <script>
     // Livreto folheável com "page curl": o canto da folha segue o dedo; a linha de dobra é calculada a cada quadro,
     // o verso é o reflexo da parte dobrada (papel com textura), com sombras na curvatura e sobre a página de baixo.
@@ -464,6 +502,11 @@ h1 .terra { margin-top: 7px; font-size: clamp(5rem, 22vw, 7rem); }
         if (alvo === cur || ocupado) return;
         ocupado = true; medir();
         const passos = Math.abs(alvo - cur), dur = passos > 1 ? Math.max(360, ms / Math.sqrt(passos)) : ms;
+        if (passos > 1 && !reduz) {                       // salto longo: uma única virada direto para a página
+          if (alvo > cur) { await moverP(pages[cur], pages[alvo], [W, H], [-W, H], ms, 'auto', H * .07); acomodar(1); }
+          else { pages[cur].style.zIndex = 1; await moverP(pages[alvo], pages[cur], [-W, H], [W, H], ms, 'auto', H * .07); acomodar(-1); }
+          cur = alvo;
+        }
         while (cur !== alvo) {
           if (reduz) { cur += alvo > cur ? 1 : -1; continue; }
           if (alvo > cur) { await moverP(pages[cur], pages[cur + 1], [W, H], [-W, H], dur, 'auto', H * .07); cur++; acomodar(1); }
@@ -476,7 +519,44 @@ h1 .terra { margin-top: 7px; font-size: clamp(5rem, 22vw, 7rem); }
       prev.onclick = () => ir(cur - 1); next.onclick = () => ir(cur + 1);
       document.getElementById('send').onclick = () => ir(pages.findIndex(p => p.dataset.pid === 'enviar'));
       document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') ir(cur + 1); if (e.key === 'ArrowLeft') ir(cur - 1); });
-      book.addEventListener('click', e => { const b = e.target.closest('[data-ir]'); if (b) ir(+b.dataset.ir); });
+      const idx = pid => pages.findIndex(p => p.dataset.pid === pid);
+      book.addEventListener('click', e => {
+        const b = e.target.closest('[data-ir],[data-ir-pid]'); if (!b) return;
+        ir(b.dataset.irPid ? idx(b.dataset.irPid) : +b.dataset.ir);
+      });
+      // folha "Ir para": história, as 9 músicas e o envio, com a página atual marcada
+      const sheet = document.getElementById('sheet'), lista = document.getElementById('sheet-list'), menu = document.getElementById('menu');
+      const grupos = [['A história', p => p.dataset.pid.startsWith('historia')], ['Músicas', p => p.dataset.pid.startsWith('musica')], ['Seu olhar', p => p.dataset.pid === 'enviar']];
+      const abrirMenu = () => {
+        lista.innerHTML = '';
+        grupos.forEach(([titulo, filtro]) => {
+          const h4 = document.createElement('h4'); h4.textContent = titulo; lista.append(h4);
+          pages.forEach((p, i) => {
+            if (!filtro(p) || (!p.dataset.toc && p.dataset.pid !== 'historia-2')) return;
+            const bt = document.createElement('button'); bt.type = 'button';
+            const musica = p.dataset.pid.startsWith('musica');
+            const nome = musica ? p.dataset.toc.replace(/^\d+ · /, '') : (p.dataset.pid === 'historia-2' ? 'Até Belém' : (p.dataset.pid === 'historia' ? 'A maior promessa' : p.dataset.toc));
+            bt.innerHTML = '<span class="n"></span><span class="t"></span><small></small>';
+            bt.querySelector('.n').textContent = musica ? p.dataset.pid.split('-')[1].padStart(2, '0') : (p.dataset.pid === 'enviar' ? '✦' : '·');
+            bt.querySelector('.t').textContent = nome;
+            if (p.dataset.pid === 'enviar') bt.querySelector('.t').className = 't hl';
+            bt.querySelector('small').textContent = i === cur ? 'você está aqui' : 'pág. ' + (i + 1);
+            bt.classList.toggle('atual', i === cur);
+            bt.onclick = () => { fecharMenu(); setTimeout(() => ir(i), 260); };
+            lista.append(bt);
+          });
+        });
+        sheet.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add('open')));
+        lista.querySelector('.atual')?.scrollIntoView({ block: 'center' });
+        menu.setAttribute('aria-expanded', 'true');
+      };
+      const fecharMenu = () => {
+        sheet.classList.remove('open'); menu.setAttribute('aria-expanded', 'false');
+        setTimeout(() => { if (!sheet.classList.contains('open')) sheet.hidden = true; }, 340);
+      };
+      menu.onclick = () => sheet.hidden ? abrirMenu() : fecharMenu();
+      sheet.addEventListener('click', e => { if (e.target.closest('[data-fechar]')) fecharMenu(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden) fecharMenu(); });
       // sumário
       const toc = document.getElementById('toc');
       pages.forEach((p, i) => { if (!p.dataset.toc || i < 2) return;
