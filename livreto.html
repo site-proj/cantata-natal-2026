@@ -44,6 +44,11 @@ h2 { margin:6px 0 12px; font-family:var(--serif); font-weight:500; font-size:cla
 /* capa */
 .book { --mobile-hero-height: var(--bh); --nav-clearance:0px; }
 #p-capa .pg-scroll { overflow:hidden; }
+:where(#abertura) h1 { margin: 21px 0 18px; color: var(--ivory); font-family: var(--serif); font-size: clamp(2.4rem, 6.2vw, 5.7rem); font-weight: 400; line-height: .96; letter-spacing: .045em; text-transform: uppercase; text-shadow: 0 3px 28px rgba(0,0,0,.9), 0 0 50px rgba(228,192,128,.16); }
+:where(#abertura) h1 span { display: block; }
+:where(#abertura) h1 .terra { margin-top: 4px; color: #edc878; font-family: "Tangerine", cursive; font-size: clamp(5.4rem, 13vw, 10rem); font-weight: 700; line-height: .7; letter-spacing: .01em; text-transform: none; }
+:where(#abertura) h1 { font-size: clamp(2rem, 9vw, 3.1rem); letter-spacing: .035em; line-height: 1.04; }
+:where(#abertura) h1 .terra { margin-top: 7px; font-size: clamp(5rem, 22vw, 7rem); }
 .hero { min-height: max(740px, 100svh); position: relative; display: grid; place-items: start center; overflow: hidden; isolation: isolate; background: #100d0a url("images/manjedoura-fundo.webp") center 58% / cover no-repeat; }
 .hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, rgba(10,8,6,.68) 0%, rgba(10,8,6,.23) 42%, rgba(10,8,6,.12) 64%, #100d0a 100%); }
 .hero-content { width: min(100% - 36px, 1080px); padding-top: clamp(132px, 18vh, 180px); text-align: center; }
@@ -479,7 +484,7 @@ h1 .terra { margin-top: 7px; font-size: clamp(5rem, 22vw, 7rem); }
         b.innerHTML = '<em style="font-style:normal" class="' + (p.dataset.pid === 'enviar' ? 'hl' : '') + '"></em><span>' + (i + 1) + '</span>';
         b.querySelector('em').textContent = p.dataset.toc; li.append(b); toc.append(li); });
       // ---- gesto: só começa num arrasto horizontal a partir da borda; rolagem vertical e o formulário ficam livres ----
-      let g = null, quadro = 0;
+      let g = null, quadro = 0, toque = null;
       const desenharGesto = () => { quadro = 0; if (g && g.ativo && g.P) desenharGestoAgora(); };
       const desenharGestoAgora = () => desenhar(g.front, g.under, g.P);
       const local = e => { const r = book.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
@@ -491,6 +496,7 @@ h1 .terra { margin-top: 7px; font-size: clamp(5rem, 22vw, 7rem); }
         let dir = null;
         if (alca) dir = alca === alcaD ? 'frente' : 'volta';
         else if (x > W * .6 && cur < N - 1) dir = 'frente'; else if (x < W * .4 && cur > 0) dir = 'volta';
+        toque = (x > W * .72 || x < W * .28) ? { x, y, t: performance.now(), dir } : null;
         if (!dir) return;
         g = { dir, alca: !!alca, x0: x, y0: y, id: e.pointerId, ativo: false, hist: [[performance.now(), x, y]] };
       });
@@ -516,7 +522,15 @@ h1 .terra { margin-top: 7px; font-size: clamp(5rem, 22vw, 7rem); }
       const soltar = async e => {
         if (!g || (e && e.pointerId !== g.id)) return;
         const gg = g; g = null;
-        if (!gg.ativo) return;
+        if (!gg.ativo) {
+          // toque firme na lateral (sem arrastar): vira com a mesma dobra
+          if (toque && e && e.type === 'pointerup' && performance.now() - toque.t < 450) {
+            const [x, y] = local(e);
+            if (Math.hypot(x - toque.x, y - toque.y) < 10) ir(toque.dir === 'frente' ? cur + 1 : cur - 1);
+          }
+          toque = null; return;
+        }
+        toque = null;
         if (quadro) { cancelAnimationFrame(quadro); quadro = 0; }
         const h = gg.hist, a = h[0], b = h[h.length - 1], dt = Math.max(16, b[0] - a[0]);
         const vx = (b[1] - a[1]) / dt;                                   // px/ms
